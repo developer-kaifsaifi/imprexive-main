@@ -8,7 +8,7 @@ const navLinks = [
   { label: "Who we are", href: "/about" },
   { label: "What we do", href: "/services" },
   { label: "Experiences", href: "/experience" },
-  { label: "Meet our team", href: "/team" },
+
 ];
 
 const gradient =
