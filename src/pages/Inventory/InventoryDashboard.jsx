@@ -7,7 +7,7 @@ import {
   Search,
 } from "lucide-react";
 
-import StatCard from "../../components/inventory/StatCard";
+import StatCard from "../../components/Inventory/StatCard.jsx";
 import { getInventory } from "../../services/inventoryApi";
 
 const cities = ["Noida", "Bangalore", "Mumbai"];
