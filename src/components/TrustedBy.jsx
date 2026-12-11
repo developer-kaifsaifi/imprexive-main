@@ -18,7 +18,7 @@ const logos = [
   "/assets/logos/Automation-Anywhere.svg",
   "/assets/logos/Herbalife logo.png",
   "/assets/logos/CockroachDB.svg",
-  "/assets/logos/Dassault-Systems.svg",
+  "/assets/logos/DS.svg",
   "/assets/logos/DevRev.svg",
   "/assets/logos/Exotel.svg",
   "/assets/logos/Google.svg",
