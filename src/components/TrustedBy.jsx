@@ -7,12 +7,39 @@ import {
 } from "motion/react";
 
 const logos = [
-  "/assets/logos/DS.svg",
-  "/assets/logos/SN.svg",
-  "/assets/logos/UP.svg",
-  "/assets/logos/SF.svg",
+  
+  
+  
+  
   "/assets/logos/GC.svg",
   "/assets/logos/TM.svg",
+  "/assets/logos/Akamai.svg",
+  "/assets/logos/Autodesk.svg",
+  "/assets/logos/Automation-Anywhere.svg",
+  "/assets/logos/Herbalife logo.png",
+  "/assets/logos/CockroachDB.svg",
+  "/assets/logos/Dassault-Systems.svg",
+  "/assets/logos/DevRev.svg",
+  "/assets/logos/Exotel.svg",
+  "/assets/logos/Google.svg",
+  "/assets/logos/IMPREXIVE_New_Logo 1.svg",
+  "/assets/logos/IMPREXIVE-LOGO.svg",
+  "/assets/logos/Kaspersky.svg",
+  "/assets/logos/Microsoft.svg",
+  
+  "/assets/logos/OPPO.svg",
+  "/assets/logos/Oracle.svg",
+  "/assets/logos/RIB-Software.svg",
+  "/assets/logos/Rockwell-Automation.svg",
+  "/assets/logos/Salesforce.svg",
+  "/assets/logos/SAP.svg",
+  "/assets/logos/ServiceNow.svg",
+
+
+  "/assets/logos/Trimble.svg",
+
+  "/assets/logos/UiPath.svg",
+  "/assets/logos/Workday.svg",
 ];
 
 const SPEED = 55;
