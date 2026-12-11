@@ -22,6 +22,15 @@
   --gradient: linear-gradient(110deg, #6836ed 0%, #ec238c 55%, #ff9222 100%);
 }
 
+::selection {
+  background: #7334E4;
+  color: #ffffff;
+}
+
+::-moz-selection {
+  background: #7334E4;
+  color: #ffffff;
+}
 
 @theme {
   --font-dm: "DM Sans", sans-serif;
