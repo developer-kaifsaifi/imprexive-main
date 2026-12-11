@@ -1,0 +1,86 @@
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Manrope:wght@200..800&display=swap');
+
+@import "tailwindcss";
+
+@import "tailwindcss";
+
+@layer components {
+  .form-input {
+    @apply w-full rounded-xl border border-gray-200 bg-white px-4 py-3 text-sm outline-none transition;
+    @apply focus:border-purple-500 focus:ring-2 focus:ring-purple-100;
+  }
+}
+
+:root {
+  --navy: #061a32;
+  --pink: #f51b79;
+  --purple: #6733e9;
+  --orange: #ff9420;
+  --muted: #5d6674;
+  --line: #e1e4e9;
+  --gradient: linear-gradient(110deg, #6836ed 0%, #ec238c 55%, #ff9222 100%);
+}
+
+
+@theme {
+  --font-dm: "DM Sans", sans-serif;
+  --font-manrope: "Manrope", sans-serif;
+}
+
+body {
+  font-family: var(--font-dm);
+}
+
+
+html,
+body,
+#root {
+  width: 100%;
+  min-height: 100%;
+  margin: 0;
+  background: #061A32;
+}
+
+html {
+  scrollbar-gutter: auto !important;
+}
+
+body {
+  overflow-x: clip;
+}
+
+/* Keep the slim scrollbar */
+html::-webkit-scrollbar {
+  width: 3px !important;
+}
+
+html::-webkit-scrollbar-track {
+  background: transparent !important;
+}
+
+html::-webkit-scrollbar-thumb {
+  background: linear-gradient(
+    180deg,
+    #7334E4 0%,
+    #8B31D3 23%,
+    #B52BB5 42%,
+    #ED2689 61%,
+    #FF9222 100%
+  ) !important;
+  border-radius: 999px;
+}
+
+
+@media (pointer: fine) {
+  html,
+  body,
+  a,
+  button,
+  input,
+  textarea,
+  select,
+  [role="button"] {
+    cursor: none !important;
+  }
+}

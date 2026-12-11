@@ -1,0 +1,171 @@
+# IMPREXIVE INVENTORY MANAGEMENT SYSTEM
+## FINAL MASTER CONTEXT — STOCK-CENTRIC ARCHITECTURE
+
+Hum Imprexive ke liye ek complete Inventory Management System develop kar rahe hain.
+
+### 1. Technology Stack
+- Frontend: React.js, Vite, Tailwind CSS
+- Backend: Node.js, Express.js
+- Database: MongoDB, Mongoose
+
+### 2. Most Important Architecture Decision
+
+Project mein teen independent modules hain:
+1. Inventory
+2. Courier
+3. Campaign
+
+Inventory ko Courier aur Campaign se completely separate rakhna hai.
+
+- Separate models, controllers, routes and APIs.
+- Separate frontend pages, components and services.
+- No shared business data or cross-module dependency.
+- Existing Courier aur Campaign code ko Inventory development ke dauran modify ya move nahi karna.
+
+### 3. Main Priority — STOCK MANAGEMENT
+
+Hum Client Management ya Vendor Management System nahi bana rahe.
+
+Humara primary objective stock ki complete lifecycle manage karna hai:
+
+- Stock kahan se aaya?
+- Kab procure hua?
+- Kitna receive hua?
+- Kis warehouse mein rakha hai?
+- Kitna available hai?
+- Kis event ke liye issue hua?
+- Kitna return hua?
+- Kitna damaged, inspection, missing ya outstanding hai?
+- Complete stock history kya hai?
+
+Client aur Vendor sirf supporting reference data hain. Warehouse stock location maintain karne ke liye essential hai.
+
+### 4. Confirmed Business Decisions
+
+- Multiple warehouses and cities.
+- Existing opening stock and future procurement.
+- Procurement and physical receiving are separate.
+- Multiple items per procurement.
+- Multiple partial receipts per procurement.
+- Multiple events and dispatches per event.
+- Multiple items per dispatch.
+- Partial returns supported.
+- CS/SPOC assignment item-level par.
+- Each Inventory Item record belongs to one Client.
+- Same item name different clients ke liye separate records ho sakte hain.
+- No procurement cost/price tracking.
+- No approval workflow.
+- No category field.
+- No minimum-stock field.
+- Inventory master mein quantity store nahi karni.
+- Client and Vendor simple reference data rahenge.
+
+CS/SPOC ke liye existing User accounts reference karne hain ya names manually rakhne hain, ye actual User model inspect karne ke baad decide karna hai.
+
+### 5. Database Architecture
+
+#### Reference Models
+1. Client
+2. Vendor
+3. Warehouse
+
+#### Stock Master
+4. Inventory
+
+Inventory fields:
+- itemCode
+- itemName
+- client
+- CS
+- SPOC
+- unit
+- remarks
+- image
+- isActive
+- createdBy
+- updatedBy
+
+#### Stock In
+5. Procurement
+6. ProcurementItem (or embedded line items)
+7. StockReceipt
+
+#### Stock Control
+8. StockBalance
+9. InventoryTransaction
+
+#### Stock Out
+10. Event
+11. StockIssue
+
+#### Returns
+12. StockReturn
+
+Approximately 12 core models. Actual implementation mein line items embedded documents bhi ho sakte hain.
+
+### 6. Stock Quantity Rules
+
+Stock buckets:
+- Available
+- Damaged
+- Inspection
+- Issued
+- Missing
+- Outstanding
+- Procurement Pending
+
+In categories ko separate maintain karna hai.
+
+Important rules:
+- Only accepted receiving quantity available stock mein add hogi.
+- Receiving-time damaged stock accepted quantity ka part nahi hoga.
+- Good returns available stock mein wapas jayenge.
+- Damaged stock available nahi hoga.
+- Inspection stock checking complete hone tak unavailable hoga.
+- Inspection result Good ya Damaged ho sakta hai.
+- Missing aur Outstanding alag categories hain.
+- Procurement Pending aur Event Outstanding alag concepts hain.
+
+### 7. StockBalance and InventoryTransaction
+
+**StockBalance:**
+- Current stock snapshot.
+- Unique combination: inventoryItem + warehouse.
+- Warehouse-wise available and other stock buckets.
+
+**InventoryTransaction:**
+- Complete permanent stock movement history.
+- Opening stock
+- Procurement receipt
+- Event issue
+- Good return
+- Damaged return
+- Inspection release/rejection
+- Transfer out/in
+- Stock adjustment
+
+Transactions directly edit/delete nahi karne. Corrections reversal ya adjustment entries se hongi.
+
+Negative stock prevent karna hai. Duplicate stock movements prevent karne hain. StockBalance aur transaction updates consistent hone chahiye. MongoDB transactions use karna where supported.
+
+### 8. Complete Stock Workflow
+
+Reference Setup
+↓
+Stock Master
+↓
+Opening Stock / Procurement
+↓
+Physical Stock Receiving
+↓
+Warehouse Available Stock
+↓
+Event Creation
+↓
+Stock Dispatch
+↓
+Partial / Complete Return
+↓
+Inspection and Reconciliation
+↓
+Reports and Stock
