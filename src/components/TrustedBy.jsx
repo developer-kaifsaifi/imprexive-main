@@ -22,8 +22,7 @@ const logos = [
   "/assets/logos/DevRev.svg",
   "/assets/logos/Exotel.svg",
   "/assets/logos/Google.svg",
-  "/assets/logos/IMPREXIVE_New_Logo 1.svg",
-  "/assets/logos/IMPREXIVE-LOGO.svg",
+
   "/assets/logos/Kaspersky.svg",
   "/assets/logos/Microsoft.svg",
   
