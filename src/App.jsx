@@ -25,7 +25,8 @@ import StockReturn from "./pages/Inventory/StockReturns.jsx";
 import StockHistory from "./pages/Inventory/StockHistory.jsx";
 
 import Courier from "./pages/Courier.jsx";
-import ProtectedRoute from "./components/auth/ProtectedRoute.jsx";
+import ProtectedRoute from "./components/Auth/ProtectedRoute.jsx";
+
 
 const INVENTORY_VIEW_ROLES = [
   "ADMIN",
