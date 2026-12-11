@@ -26,6 +26,7 @@ import StockHistory from "./pages/Inventory/StockHistory.jsx";
 
 import Courier from "./pages/Courier.jsx";
 import ProtectedRoute from "./components/Auth/ProtectedRoute.jsx";
+import LaunchIntro from "./components/LaunchIntro.jsx";
 
 
 const INVENTORY_VIEW_ROLES = [
@@ -50,6 +51,7 @@ const HomeLayout = lazy(() => import("./pages/HomeLayout.jsx"));
 export default function App() {
   return (
     <>
+     <LaunchIntro/>
       <ScrollToTop />
       <CustomCursor />
 
