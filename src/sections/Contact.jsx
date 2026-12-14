@@ -2,6 +2,7 @@
 import { useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import { Link } from "react-router-dom";
+import GradientButton from "../components/GradientButton";
 
 const services = [
   "Corporate event",
@@ -124,7 +125,7 @@ ${formData.idea}
 
           <motion.h1
             variants={fadeUp}
-            className="overflow-visible font-manrope text-[42px] font-semibold leading-[1.15] tracking-[-1.5px] sm:text-[56px] lg:text-[64px]"
+            className="overflow-visible font-manrope text-[42px] font-bold leading-[1.15] tracking-[-1.5px] sm:text-[56px] lg:text-[64px]"
           >
             Got a brief?
             <br />
@@ -193,7 +194,7 @@ ${formData.idea}
             delay: reduceMotion ? 0 : 0.15,
             ease: [0.22, 1, 0.36, 1],
           }}
-          className="w-full rounded-xl border border-slate-200 bg-white p-6 sm:p-8 lg:p-10"
+          className="w-full rounded-xl border border-slate-200 bg-[#F2F2F2] p-6 sm:p-8 lg:p-10"
         >
           <motion.h2
             variants={fadeUp}
@@ -309,40 +310,11 @@ ${formData.idea}
               />
             </motion.label>
 
-            <motion.button
-              variants={fadeUp}
-              type="submit"
-              whileHover={
-                reduceMotion
-                  ? {}
-                  : {
-                      y: -2,
-                      boxShadow: "0px 8px 24px rgba(6,26,50,0.16)",
-                    }
-              }
-              whileTap={reduceMotion ? {} : { scale: 0.98 }}
-              transition={{ duration: 0.2 }}
-              className="mt-7 inline-flex w-full items-center justify-center rounded-md bg-[#061A32] px-6 py-4 font-dm text-sm font-medium text-white transition-colors duration-300 hover:bg-[#142F4F] sm:w-auto"
-            >
-              Let’s Create Together
+            
+             <GradientButton className="mt-7" type="submit"
+             > Let’s Create Together</GradientButton>
 
-              <motion.span
-                className="ml-3 inline-block"
-                aria-hidden="true"
-                animate={
-                  reduceMotion
-                    ? {}
-                    : { x: [0, 4, 0] }
-                }
-                transition={{
-                  duration: 1.5,
-                  repeat: Infinity,
-                  repeatDelay: 1,
-                }}
-              >
-                →
-              </motion.span>
-            </motion.button>
+              
 
             <motion.p
               variants={fadeUp}
