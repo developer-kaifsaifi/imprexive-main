@@ -6,12 +6,12 @@ import {
   useReducedMotion,
 } from "motion/react";
 
+
 const testimonials = [
   {
     id: 1,
     name: "Udit Agarwal",
-    company: "Exotel",
-    
+    company: "Global Head of Partnerships & Marketing, Exotel",
     feedback: [
       "Imprexive has been a valued end-to-end marketing partner to Exotel, supporting our marketing initiatives across events, exhibitions, brand activations and digital storytelling. Their ability to seamlessly integrate digital marketing with impactful on-ground brand experiences enables us to build and maintain a consistent brand presence across multiple customer touchpoints.",
       "We appreciate their collaborative approach, versatility and commitment to delivering across diverse marketing requirements. Their ability to understand our objectives and translate them into effective marketing experiences makes them a trusted partner in supporting our year-round initiatives.",
@@ -21,39 +21,78 @@ const testimonials = [
     id: 2,
     name: "Manpreet Sachdeva",
     company: "Head of India Marketing, Akamai",
-    
     feedback: [
-      "Working with iMprexive Marketing Solutions Pvt. Ltd.has been a great experience. Their team has been proactive, collaborative, and committed to delivering impactful marketing campaigns. Their flexibility and attention to detail have been valuable in executing our initiatives and bringing our vision to life.",
+      "Working with iMprexive Marketing Solutions Pvt. Ltd. has been a great experience. Their team has been proactive, collaborative, and committed to delivering impactful marketing campaigns. Their flexibility and attention to detail have been valuable in executing our initiatives and bringing our vision to life.",
     ],
   },
   {
     id: 3,
-    name: "Atul Sharma ",
-    company: "CockroachDB",
-    
+    name: "Atul Sharma",
+    company: "Sr. Director Marketing | APAC GTM Strategy, CockroachDB",
     feedback: [
       "The iMprexive team did a fantastic job bringing CockroachDB to life at Global FinTech Fest (GFF). From creative development and planning to overall event execution and on-ground support, the team was highly professional, agile and detail-oriented. Their ability to translate ideas into impactful experiences and manage the process seamlessly from concept to delivery made a real difference. We value their collaborative approach and commitment to delivering successful initiatives, and look forward to working together on many more. Keep up the good work, Imprexive!",
     ],
   },
-   {
+  {
     id: 4,
-    name: "Atul Sharma ",
+    name: "Atul Sharma",
     company: "RIB",
-    
     feedback: [
       "Imprexive has been a valued strategic partner in strengthening our marketing efforts and bringing our vision to life. Their ability to understand our business priorities, bring fresh perspectives, and translate ideas into impactful marketing initiatives reflects a strong blend of strategic thinking and creative excellence. Their collaborative approach, attention to detail, and consistent commitment to quality make them a trusted partner and a natural extension of our team.",
     ],
   },
-   {
+  {
     id: 5,
-    name: "Venugopal Desai ",
-    company: "Google",
-   
+    name: "Venugopal Desai",
+    company: "Head of Partner Marketing - Asia Pacific, Google",
     feedback: [
-      "Imprexive Marketing Solutions has been a valued partner in bringing our marketing initiatives to life. Their ability to translate business objectives into impactful experiences, coupled with their creative approach, executional excellence, and strong attention to detail, sets them apart. The team demonstrates a clear understanding of our requirements, brings a collaborative and solution-oriented mindset, and consistently strives to deliver meaningful outcomes. Their versatility, responsiveness, and commitment to excellence make them a trusted partner in supporting our marketing and engagement objectives",
+      "Imprexive Marketing Solutions has been a valued partner in bringing our marketing initiatives to life. Their ability to translate business objectives into impactful experiences, coupled with their creative approach, executional excellence, and strong attention to detail, sets them apart. The team demonstrates a clear understanding of our requirements, brings a collaborative and solution-oriented mindset, and consistently strives to deliver meaningful outcomes. Their versatility, responsiveness, and commitment to excellence make them a trusted partner in supporting our marketing and engagement objectives.",
+    ],
+  },
+  {
+    id: 6,
+    name: "Rina Tang",
+    company: "Head of Channel Marketing, APJC | Infoblox",
+    feedback: [
+      "Working with Imprexive has been a great experience. Their team is creative, committed and highly responsive, always taking the time to understand our marketing objectives and translate them into impactful marketing initiatives. I particularly appreciate their flexibility, attention to detail and willingness to go the extra mile to ensure things are delivered well. They have been a valued marketing partner, and I look forward to seeing them continue to grow and achieve greater success with their new brand identity.",
+    ],
+  },
+  {
+    id: 7,
+    name: "Neeraj Chhabria",
+    company: "Head of Regional Marketing, APAC | Trimble Inc.",
+    feedback: [
+      "Imprexive has been a valued and trusted partner to Trimble over the years, consistently supporting our events and many other marketing initiatives end to end, including flagship engagements such as Tekla User Days (TUD), the Trimble Confidence Summit, the Trimble PowerConnect Tour. Their ability to understand our objectives and translate them into impactful experiences, coupled with their attention to detail, flexibility and commitment to excellence, has made them an extremely reliable partner for our event and campaign management requirements. The continued engagement of Trimble teams with Imprexive across multiple initiatives is a testament to the trust we have built and the value they bring to our partnership. They are truly an integral part of the Trimble team!",
+    ],
+  },
+  {
+    id: 8,
+    name: "Adishri Charla",
+    company: "Senior Vice President – Marketing, peoplestrong",
+    feedback: [
+      "Imprexive has been a collaborative partner in bringing our marketing ideas to life across events and exhibitions. From managing campaign execution to translating our brand objectives into engaging experiences, the team brings together creative thinking, coordination and on-ground delivery. Their ability to support both digital and physical brand touchpoints makes them a valuable partner in bringing our initiatives to life.",
+    ],
+  },
+  {
+    id: 9,
+    name: "Rohan Bhadgaonkar",
+    company: "Etihad Airways",
+    feedback: [
+      "Imprexive has been a valued partner for Etihad across our year-round engagements in India, consistently bringing premium brand experiences to life. From new destination launches and high-profile networking engagements to corporate activations, the team has played an integral role in delivering key milestones with a strong focus on experience design, attention to detail and seamless execution.",
+      "Their ability to translate our brand vision into distinctive and exclusive experiences has made them a trusted and valuable partner across these important occasions.",
+    ],
+  },
+  {
+    id: 10,
+    name: "Kaustubh Chandra (KC)",
+    company: "Chief Marketing Officer India | ServiceNow",
+    feedback: [
+      "Imprexive Marketing Solutions has been a valued partner to ServiceNow, bringing together strategy, creativity and execution to deliver meaningful experiences across customer engagements, internal programs and events.",
+      "We truly appreciate their collaborative spirit, attention to detail and commitment, and look forward to creating many more impactful experiences together.",
     ],
   },
 ];
+
 
 const gradient =
   "linear-gradient(90deg,#7334E4 0%,#8B31D3 23%,#B52BB5 42%,#ED2689 61%,#FF9222 100%)";

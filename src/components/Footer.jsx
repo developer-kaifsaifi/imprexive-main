@@ -26,7 +26,7 @@ const quickLinks = [
   { label: "Who We Are", href: "/about" },
   { label: "What We Do", href: "/services" },
   { label: "Experiences", href: "/experience" },
-  { label: "Meet Our Team", href: "/team" },
+
   { label: "Contact", href: "/contact" },
 ];
 
@@ -139,14 +139,9 @@ export default function Footer() {
       Terms & Conditions
     </Link>
 
-    <span aria-hidden="true">|</span>
+    
 
-    <Link
-      to="/login"
-      className="transition-colors hover:text-white"
-    >
-      Login
-    </Link>
+    
 
   </div>
 </div>
