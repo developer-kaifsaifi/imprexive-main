@@ -1,6 +1,7 @@
 
 import { useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
+import { Link } from "react-router-dom";
 
 const services = [
   "Corporate event",
@@ -349,12 +350,12 @@ ${formData.idea}
             >
               Preview mode: creates a downloadable enquiry brief. Your
               details are not sent to Imprexive.{" "}
-              <a
-                href="/privacy/"
+              <Link
+                to="/privacy"
                 className="underline underline-offset-4 transition hover:text-[#8B31D3]"
               >
                 Privacy Policy
-              </a>
+              </Link>
             </motion.p>
 
             {status && (

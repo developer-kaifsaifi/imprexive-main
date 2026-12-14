@@ -274,7 +274,7 @@ function LogoCard({ logo, index, reduceMotion }) {
               scale: 1.035,
             }
       }
-      className="group flex h-14 w-[135px] shrink-0 items-center justify-center px-5 py-3 sm:h-16 sm:w-[150px]"
+      className="group flex h-14 w-[135px] shrink-0 bg-white rounded-sm items-center justify-center px-5 py-3 sm:h-16 sm:w-[150px]"
     >
       <img
         src={logo}
@@ -282,7 +282,7 @@ function LogoCard({ logo, index, reduceMotion }) {
         loading="eager"
         decoding="async"
         draggable="false"
-        className="h-full w-full object-contain grayscale transition-all duration-500 ease-in-out group-hover:grayscale-0"
+        className="h-full w-full object-contain  "
       />
     </motion.div>
   );
