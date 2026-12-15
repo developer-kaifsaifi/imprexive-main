@@ -1,297 +1,330 @@
 
-import { motion, useReducedMotion } from "motion/react";
-import { ArrowDownRight, ArrowRight } from "lucide-react";
-import GradientButton from "./GradientButton.jsx";
-import FAQ from "./FAQ.jsx";
+import React from "react";
+import { motion } from "motion/react";
+import {
+  ArrowUpRight,
+  
+  Sparkles,
+} from "lucide-react";
+import GradientButton from "../components/GradientButton.jsx";
 
 const services = [
   {
+    id: "corporate-events",
     number: "01",
     title: "Corporate Events & Conferences",
     description:
-      "Bring people, ideas and business priorities into the same room. We support conferences, leadership meets, town halls and annual celebrations with considered planning, creative development and coordinated event execution.",
-    link: "Explore Corporate Events",
-    href: "/services/corporate-events/",
+      "Bring your teams, customers or industry together. We shape the programme, develop the event creative and coordinate production on the ground.",
+    tags: ["Conferences", "Leadership meets", "Town halls"],
+    image: "/assets/images/corp.png",
+    alt: "Speaker and audience in a modern conference hall",
+    subject: "Corporate Events & Conferences enquiry",
   },
   {
+    id: "brand-activations",
     number: "02",
     title: "Experiential & Brand Activations",
     description:
-      "Give your audience a reason to engage with your brand. We develop and deliver live brand experiences that bring ideas into the physical world through creative concepts, interactive environments and audience participation.",
-    link: "Explore Brand Activations",
-    href: "/services/brand-activations/",
+      "Give people a hands-on way to experience your brand. We develop creative concepts and interactive environments that invite audiences to take part.",
+    tags: ["Product launches", "Live activations", "Interactive experiences"],
+    image: "/assets/images/experi.png",
+    alt: "Visitors exploring an interactive brand installation",
+    subject: "Experiential & Brand Activations enquiry",
   },
   {
+    id: "exhibitions",
     number: "03",
     title: "Exhibitions & Spatial Design",
     description:
-      "Turn physical space into a clear expression of your brand. We help shape exhibition stands and branded environments that bring your story, products and ideas into focus through considered design and coordinated delivery.",
-    link: "Explore Exhibition Design",
-    href: "/services/exhibitions-spatial-design/",
+      "Make your brand easy to find and explore on a busy show floor. We design exhibition stands and branded spaces around the story or product you want to showcase.",
+    tags: ["Exhibition stands", "Demo zones", "Branded environments"],
+    image: "/assets/images/exhib.png",
+    alt: "Contemporary exhibition booth",
+    subject: "Exhibitions & Spatial Design enquiry",
   },
   {
+    id: "creative-marketing",
     number: "04",
     title: "Creative & Integrated Marketing",
     description:
-      "Connect the idea with every touchpoint that brings it to life. We support creative development and marketing communications across relevant digital and physical channels, helping campaigns, event communications and brand experiences tell a more connected story.",
-    link: "Explore Creative & Integrated Marketing",
-    href: "/services/creative-integrated-marketing/",
+      "Carry one clear idea across the channels your audience uses. We develop creative concepts and communications for digital campaigns, events and physical touchpoints.",
+    tags: ["Campaign creative", "Event branding", "Digital and print assets"],
+    image: "/assets/images/creative.png",
+    alt: "Creative branding and marketing concepts",
+    subject: "Creative & Integrated Marketing enquiry",
   },
   {
+    id: "mice",
     number: "05",
     title: "MICE & Curated Experiences",
     description:
-      "Create purposeful experiences around the people, place and occasion. From business gatherings and meetings to curated corporate experiences, we help bring the setting, programme and details together around the objectives of the engagement.",
-    link: "Explore Curated Experiences",
-    href: "/services/mice-curated-experiences/",
+      "Build the programme around your guests, venue and goals. We bring together the setting, agenda and on-ground details for business gatherings and curated corporate experiences.",
+    tags: ["Business meetings", "Corporate offsites", "Curated evenings"],
+    image: "/assets/images/mice.png",
+    alt: "Elegant corporate dinner with warm lighting",
+    subject: "MICE & Curated Experiences enquiry",
   },
 ];
 
-const gradientButton =
-  "bg-gradient-to-r from-[#7334E4] via-[#B52BB5] to-[#ED2689] text-white shadow-[0_8px_24px_rgba(115,52,228,0.18)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_12px_32px_rgba(181,43,181,0.3)]";
+const navItems = [
+  { label: "Corporate Events", id: "corporate-events" },
+  { label: "Brand Activations", id: "brand-activations" },
+  { label: "Exhibitions", id: "exhibitions" },
+  { label: "Creative & Marketing", id: "creative-marketing" },
+  { label: "MICE", id: "mice" },
+];
 
-function Eyebrow({ children }) {
-  return (
-    <p className="mb-5 text-[10px] font-bold uppercase tracking-[0.25em] text-[#8A45D5] sm:text-xs">
-      {children}
-    </p>
-  );
-}
+const fadeUp = {
+  hidden: { opacity: 0, y: 35 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.65, ease: [0.22, 1, 0.36, 1] },
+  },
+};
 
-function GradientText({ children }) {
-  const reduceMotion = useReducedMotion();
-
-  return (
-    <motion.span
-      className="inline-block overflow-visible bg-clip-text pb-[0.14em] pr-[0.04em] font-extrabold text-transparent"
-      style={{
-        backgroundImage:
-          "linear-gradient(90deg, #7334E4 0%, #8B31D3 23%, #B52BB5 42%, #ED2689 61%, #FF9222 100%)",
-        backgroundSize: "200% 100%",
-        backgroundPosition: "0% 50%",
-        backgroundRepeat: "no-repeat",
-        WebkitBackgroundClip: "text",
-        WebkitTextFillColor: "transparent",
-      }}
-      animate={
-        reduceMotion
-          ? { backgroundPosition: "50% 50%" }
-          : {
-              backgroundPosition: [
-                "0% 50%",
-                "100% 50%",
-                "0% 50%",
-              ],
-            }
-      }
-      transition={{
-        duration: 6,
-        repeat: Infinity,
-        ease: "linear",
-      }}
-    >
-      {children}
-    </motion.span>
-  );
-}
-
-
-function Reveal({ children, delay = 0, className = "" }) {
-  const reduceMotion = useReducedMotion();
+function ServiceCard({ service, index }) {
+  const reverse = index % 2 !== 0;
 
   return (
-    <motion.div
-      initial={reduceMotion ? false : { opacity: 0, y: 28 }}
-      whileInView={{ opacity: 1, y: 0 }}
+    <motion.article
+      id={service.id}
+      variants={fadeUp}
+      initial="hidden"
+      whileInView="visible"
       viewport={{ once: true, amount: 0.15 }}
-      transition={{
-        duration: reduceMotion ? 0 : 0.7,
-        delay: reduceMotion ? 0 : delay,
-        ease: [0.22, 1, 0.36, 1],
-      }}
-      className={className}
+      className="grid scroll-mt-10 items-center gap-9 border-b border-[#ece3fa] py-14 sm:py-20 lg:grid-cols-2 lg:gap-16 lg:py-24"
     >
-      {children}
-    </motion.div>
-  );
-}
+      {/* Image */}
+      <motion.div
+        initial={{ opacity: 0, scale: 0.96 }}
+        whileInView={{ opacity: 1, scale: 1 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.8 }}
+        className={`group relative overflow-hidden rounded-2xl shadow-[0_20px_55px_rgba(62,31,100,0.12)] ${
+          reverse ? "lg:order-2" : ""
+        }`}
+      >
+        <div className="absolute inset-0 z-10 bg-gradient-to-t from-[#17121F]/45 via-transparent to-transparent opacity-75 transition-opacity duration-500 group-hover:opacity-35" />
 
-export default function Services() {
-  const reduceMotion = useReducedMotion();
-
-  return (
-    <main className="overflow-clip bg-white font-dm text-[#17151D]">
-      {/* HERO */}
-      <section className="relative">
-        <motion.div
-          animate={
-            reduceMotion
-              ? undefined
-              : { y: [0, 24, 0], scale: [1, 1.06, 1] }
-          }
-          transition={{
-            duration: 9,
-            repeat: Infinity,
-            ease: "easeInOut",
-          }}
-          className="pointer-events-none absolute right-[-160px] top-[-100px] h-[420px] w-[420px] rounded-full bg-purple-100/60 blur-[110px]"
+        <img
+          src={service.image}
+          alt={service.alt}
+          loading="lazy"
+          className="aspect-[1.55] w-full object-cover transition-transform duration-700 group-hover:scale-105"
         />
 
-        <div className="pointer-events-none absolute right-[12%] top-[180px] h-[230px] w-[230px] rounded-full bg-orange-100/40 blur-[100px]" />
+        <span className="absolute bottom-5 left-5 z-20 rounded-full border border-white/30 bg-[#17121F]/55 px-4 py-2 text-xs font-semibold tracking-wider text-white backdrop-blur-md">
+          IMPREXIVE / {service.number}
+        </span>
+      </motion.div>
 
-        <div className="relative mx-auto max-w-[1440px] px-5 pb-20 pt-8 sm:px-8 sm:pb-28 sm:pt-10 lg:px-14 lg:pb-36">
+      {/* Content */}
+      <div className={reverse ? "lg:order-1" : ""}>
+        <div className="mb-5 flex items-center gap-3">
+          <span className="text-sm font-bold tracking-[0.2em] text-[#8736d5]">
+            {service.number}
+          </span>
+          <span className="h-px w-12 bg-gradient-to-r from-[#7334E4] to-[#FF9222]" />
+          <span className="text-xs font-extrabold uppercase tracking-[0.15em] text-[#5d5368]">
+            What we do
+          </span>
+        </div>
 
+        <h2 className="mb-6 font-manrope text-3xl font-bold leading-[1.08] tracking-[-0.04em] text-[#17121F] sm:text-4xl lg:text-[48px]">
+          {service.title}
+        </h2>
 
-          <Reveal delay={0.1}>
-            <Eyebrow>WHAT WE DO</Eyebrow>
+        <p className="mb-8 max-w-xl font-dm text-base leading-7 text-[#5d5368] sm:text-[17px] sm:leading-[1.7]">
+          {service.description}
+        </p>
 
-            <h1 className="max-w-6xl font-manrope text-[clamp(2.7rem,6.5vw,6.5rem)] font-extrabold leading-[1.04] tracking-[-0.06em]">
-              Big-picture thinking.
-              <br />
-              <GradientText>Every detail covered.</GradientText>
-            </h1>
+        <div className="mb-9 flex flex-wrap gap-2">
+          {service.tags.map((tag) => (
+            <span
+              key={tag}
+              className="rounded-full border border-[#e5daf8] bg-[#f8f4ff] px-4 py-2 font-dm text-xs font-medium text-[#5d5368] transition-all duration-300 hover:border-[#8736d5]/50 hover:bg-[#f3edff] hover:text-[#17121F] sm:text-sm"
+            >
+              {tag}
+            </span>
+          ))}
+        </div>
 
-            <div className="mt-9 flex flex-col gap-7 sm:mt-12 sm:flex-row sm:items-end sm:justify-between">
-              <p className="max-w-2xl text-base leading-8 text-[#77717F] sm:text-lg">
-                Explore our services to find the right starting point for your
-                next event, exhibition, activation or marketing initiative.
-              </p>
+        <a
+          href={`mailto:info@imprexive.com?subject=${encodeURIComponent(
+            service.subject
+          )}`}
+          className="group inline-flex items-center gap-3 font-dm text-sm font-bold text-[#17121F] transition-colors hover:text-[#8736d5]"
+        >
+          Enquire about this service
+          <span className="flex h-9 w-9 items-center justify-center rounded-full border border-[#d9c8f5] bg-[#f8f4ff] transition-all duration-300 group-hover:border-[#8736d5] group-hover:bg-[#8736d5] group-hover:text-white">
+            <ArrowUpRight
+              size={17}
+              className="transition-transform duration-300 group-hover:rotate-45"
+            />
+          </span>
+        </a>
+      </div>
+    </motion.article>
+  );
+}
 
-              <a
-                href="/experience"
-                className="group flex w-fit shrink-0 items-center gap-3 text-sm font-bold transition-colors hover:text-[#7334E4]"
-              >
-                Explore our expertise
-                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-br from-[#7334E4] to-[#C42DA7] text-white transition-transform duration-300 group-hover:rotate-45">
-                  <ArrowDownRight size={18} />
-                </span>
-              </a>
-            </div>
-          </Reveal>
-
+export default function WhatWeDo() {
+  return (
+    <main className="overflow-x-clip bg-[#FCFAFF] font-dm text-[#17121F] antialiased">
+      {/* HERO */}
+      <section className="relative isolate overflow-hidden bg-[radial-gradient(ellipse_at_top_left,rgba(115,52,228,0.13),transparent_48%),radial-gradient(ellipse_at_top_right,rgba(237,38,137,0.10),transparent_42%),#f8f4ff] px-5 pb-16 pt-20 sm:px-8 sm:pb-24 sm:pt-28 lg:px-12 lg:pb-32 lg:pt-32">
+        <div className="mx-auto grid max-w-[1160px] items-center gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
           <motion.div
-            initial={{ scaleX: 0, opacity: 0 }}
-            whileInView={{ scaleX: 1, opacity: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 1, delay: 0.2 }}
-            className="mt-16 h-px origin-left bg-gradient-to-r from-[#7334E4]/50 via-black/10 to-transparent sm:mt-24"
-          />
+            initial="hidden"
+            animate="visible"
+            variants={{
+              hidden: {},
+              visible: {
+                transition: { staggerChildren: 0.13 },
+              },
+            }}
+          >
+            <motion.div variants={fadeUp} className="mb-6 flex items-center gap-2.5">
+              <Sparkles size={16} className="text-[#8736d5]" />
+              <span className="font-dm text-sm font-extrabold uppercase tracking-[0.15em] text-[#8736d5]">
+                What we do
+              </span>
+            </motion.div>
+
+            <motion.h1
+              variants={fadeUp}
+              className="mb-7 max-w-3xl font-manrope text-[clamp(2.75rem,6.5vw,5.125rem)] font-bold leading-[1.02] tracking-[-0.055em] text-[#17121F]"
+            >
+              Big-picture thinking.
+              <span
+                style={{
+                  backgroundImage:
+                    "linear-gradient(90deg, #7334E4 0%, #8B31D3 23%, #B52BB5 42%, #ED2689 61%, #FF9222 100%)",
+                }}
+                className="block bg-clip-text text-transparent"
+              >
+                Every detail covered.
+              </span>
+            </motion.h1>
+
+            <motion.p
+              variants={fadeUp}
+              className="mb-9 max-w-xl font-dm text-base leading-7 text-[#5d5368] sm:text-[17px] sm:leading-[1.7]"
+            >
+              Imprexive brings strategy, creative design and on-ground
+              execution together for events, exhibitions, brand activations
+              and marketing campaigns.
+            </motion.p>
+
+            <motion.div variants={fadeUp}>
+              <GradientButton href="#services">
+                Explore our services
+                
+              </GradientButton>
+            </motion.div>
+          </motion.div>
+
+          {/* Hero image */}
+          <motion.div
+            initial={{ opacity: 0, x: 35, scale: 0.96 }}
+            animate={{ opacity: 1, x: 0, scale: 1 }}
+            transition={{ duration: 0.9, delay: 0.25 }}
+            className="relative"
+          >
+            <div className="absolute -inset-3 rounded-[26px] bg-gradient-to-br from-[#7334E4]/25 via-[#ED2689]/15 to-[#FF9222]/20 blur-xl" />
+
+            <div className="relative overflow-hidden rounded-2xl border border-[#e7dcf9] bg-white shadow-[0_24px_70px_rgba(62,31,100,0.16)]">
+              <img
+                src="/assets/images/bigpic.png"
+                alt="Corporate conference stage lit in violet and amber"
+                className="aspect-[1.25] w-full object-cover"
+              />
+
+              <div className="absolute inset-0 bg-gradient-to-t from-[#17121F]/75 via-[#17121F]/15 to-transparent" />
+
+              <div className="absolute bottom-5 left-5 right-5 sm:bottom-8 sm:left-8">
+                <p className="font-manrope text-xl font-bold text-white sm:text-2xl">
+                  Ideas into experiences.
+                </p>
+                <p className="mt-2 font-dm text-sm text-white/80">
+                  Strategy. Creativity. Execution.
+                </p>
+              </div>
+            </div>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* SERVICE NAVIGATION */}
+      <section
+        id="services"
+        className="border-y border-[#ece3fa] bg-[#f8f4ff]/80 px-5 py-5 sm:px-8 lg:px-12"
+      >
+        <div className="mx-auto flex max-w-[1160px] flex-wrap items-center gap-3">
+          {navItems.map((item) => (
+            <a
+              key={item.id}
+              href={`#${item.id}`}
+              className="rounded-full border border-[#e2d6f7] bg-white px-4 py-2.5 font-dm text-xs font-semibold text-[#5d5368] transition-all duration-300 hover:border-[#8736d5] hover:bg-[#f3edff] hover:text-[#17121F] sm:text-sm"
+            >
+              {item.label}
+            </a>
+          ))}
         </div>
       </section>
 
       {/* SERVICES */}
-      <section
-        id="expertise"
-        className="scroll-mt-10 px-5 pb-24 sm:px-8 sm:pb-32 lg:px-14 lg:pb-36"
-      >
-        <div className="mx-auto max-w-[1440px]">
-          <Reveal>
-            <div className="mb-12 flex flex-col gap-5 sm:mb-16 sm:flex-row sm:items-end sm:justify-between">
-              <div>
-                <Eyebrow>OUR EXPERTISE</Eyebrow>
-                <h2 className="font-manrope text-3xl font-extrabold leading-tight tracking-[-0.05em] sm:text-5xl">
-                  Ideas into action.
-                </h2>
-              </div>
-
-              <p className="max-w-md text-sm leading-7 text-[#77717F] sm:text-base">
-                Different disciplines, one connected approach to creating
-                meaningful brand experiences.
-              </p>
-            </div>
-          </Reveal>
-
-          <div className="grid grid-cols-1 gap-x-8 md:grid-cols-2 xl:grid-cols-3">
-            {services.map((service, index) => (
-              <Reveal key={service.number} delay={index * 0.07}>
-                <motion.a
-                  href={service.href}
-                  whileHover={reduceMotion ? undefined : { y: -5 }}
-                  transition={{ duration: 0.25, ease: "easeOut" }}
-                  className="group relative flex h-full min-h-[330px] flex-col border-t border-black/10 py-8 sm:min-h-[350px] sm:py-10"
-                >
-                  <div className="mb-9 flex items-center justify-between">
-                    <span className="font-manrope text-sm font-bold tracking-wide text-[#8A45D5]">
-                      {service.number}
-                    </span>
-
-                    <span className="flex h-10 w-10 items-center justify-center rounded-full border border-black/10 text-[#77717F] transition-all duration-300 group-hover:border-[#7334E4] group-hover:bg-[#7334E4] group-hover:text-white">
-                      <ArrowDownRight
-                        size={18}
-                        className="transition-transform duration-300 group-hover:rotate-[-45deg]"
-                      />
-                    </span>
-                  </div>
-
-                  <h3 className="max-w-sm font-manrope text-2xl font-extrabold leading-[1.2] tracking-[-0.04em] transition-colors duration-300 group-hover:text-[#7334E4] sm:text-3xl">
-                    {service.title}
-                  </h3>
-
-                  <p className="mt-5 text-sm leading-7 text-[#716C79] sm:text-base sm:leading-8">
-                    {service.description}
-                  </p>
-
-                  <span className="mt-auto inline-flex items-center gap-2 pt-7 text-sm font-bold text-[#7334E4]">
-                    {service.link}
-                    <ArrowRight
-                      size={16}
-                      className="transition-transform duration-300 group-hover:translate-x-1.5"
-                    />
-                  </span>
-
-                  <motion.div
-                    initial={false}
-                    className="absolute bottom-0 left-0 h-[2px] w-0 bg-gradient-to-r from-[#7334E4] via-[#C42DA7] to-[#FF9222] transition-all duration-500 group-hover:w-full"
-                  />
-                </motion.a>
-              </Reveal>
-            ))}
-          </div>
+      <section className="px-5 sm:px-8 lg:px-12">
+        <div className="mx-auto max-w-[1160px]">
+          {services.map((service, index) => (
+            <ServiceCard
+              key={service.id}
+              service={service}
+              index={index}
+            />
+          ))}
         </div>
       </section>
 
       {/* CTA */}
-      <section className="relative isolate overflow-hidden bg-[#17151D] px-5 py-20 text-white sm:px-8 sm:py-28 lg:px-14 lg:py-32">
+      <section
+        id="contact"
+        className="px-5 py-16 sm:px-8 sm:py-24 lg:px-12 lg:py-28"
+      >
         <motion.div
-          animate={
-            reduceMotion
-              ? undefined
-              : { x: [0, 30, 0], y: [0, -20, 0] }
-          }
-          transition={{
-            duration: 10,
-            repeat: Infinity,
-            ease: "easeInOut",
-          }}
-          className="pointer-events-none absolute -right-24 -top-40 -z-10 h-[430px] w-[430px] rounded-full bg-purple-700/30 blur-[110px]"
-        />
+          initial={{ opacity: 0, y: 35 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.7 }}
+          className="relative mx-auto max-w-[1160px] overflow-hidden rounded-2xl border border-[#eee4fb] bg-[#f3edff] px-7 py-12 shadow-[0_18px_60px_rgba(71,36,110,0.08)] sm:px-12 sm:py-16 lg:px-20 lg:py-20"
+        >
+          <div className="pointer-events-none absolute -right-20 -top-32 h-80 w-80 rounded-full bg-[#7334E4]/15 blur-[100px]" />
+          <div className="pointer-events-none absolute -bottom-40 left-1/3 h-80 w-80 rounded-full bg-[#ED2689]/10 blur-[100px]" />
 
-        <div className="pointer-events-none absolute -bottom-40 left-[25%] -z-10 h-[320px] w-[320px] rounded-full bg-orange-500/20 blur-[100px]" />
+          <div className="relative z-10 flex flex-col justify-between gap-9 md:flex-row md:items-center">
+            <div>
+              <span className="mb-4 inline-flex items-center gap-2 font-dm text-sm font-extrabold uppercase tracking-[0.15em] text-[#8736d5]">
+                <Sparkles size={15} />
+                Let&apos;s create something
+              </span>
 
-        <div className="relative mx-auto flex max-w-[1440px] flex-col gap-10 sm:flex-row sm:items-end sm:justify-between">
-          <Reveal>
-            <p className="mb-5 text-[10px] font-bold uppercase tracking-[0.25em] text-[#D3A7FF] sm:text-xs">
-              LET'S CREATE TOGETHER
-            </p>
+              <h2 className="mb-5 max-w-2xl font-manrope text-[clamp(34px,5vw,62px)] font-bold leading-[1.02] tracking-[-0.055em] text-[#17121F]">
+                What are you planning next?
+              </h2>
 
-            <h2 className="font-manrope text-4xl font-extrabold leading-[1.08] tracking-[-0.055em] sm:text-6xl lg:text-7xl">
-              Give your next idea
-              <br />
-              <GradientText>a place to begin.</GradientText>
-            </h2>
+              <p className="max-w-xl font-dm text-base leading-7 text-[#5d5368] sm:text-[17px] sm:leading-[1.7]">
+                Share your audience, objectives and timeline with the
+                Imprexive team.
+              </p>
+            </div>
 
-            <p className="mt-6 max-w-lg text-sm leading-7 text-white/65 sm:text-base">
-              Have a brief, a big idea or just the beginning of a plan? Let's
-              explore what we can create together.
-            </p>
-          </Reveal>
-
-          <GradientButton href="/contact">
-            Start a Conversation
-          </GradientButton>
-        </div>
+            <GradientButton href="mailto:info@imprexive.com?subject=New%20project%20enquiry">
+              Start a conversation
+            </GradientButton>
+          </div>
+        </motion.div>
       </section>
-      <FAQ/>
     </main>
   );
 }
