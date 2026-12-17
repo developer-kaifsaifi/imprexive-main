@@ -16,7 +16,7 @@ const services = [
     description:
       "Bring your teams, customers or industry together. We shape the programme, develop the event creative and coordinate production on the ground.",
     tags: ["Conferences", "Leadership meets", "Town halls"],
-    image: "/assets/images/corp.png",
+    image: "/assets/images-webp/services/corp.webp",
     alt: "Speaker and audience in a modern conference hall",
     subject: "Corporate Events & Conferences enquiry",
   },
@@ -27,7 +27,7 @@ const services = [
     description:
       "Give people a hands-on way to experience your brand. We develop creative concepts and interactive environments that invite audiences to take part.",
     tags: ["Product launches", "Live activations", "Interactive experiences"],
-    image: "/assets/images/experi.png",
+    image: "/assets/images-webp/services/brand.webp",
     alt: "Visitors exploring an interactive brand installation",
     subject: "Experiential & Brand Activations enquiry",
   },
@@ -38,7 +38,7 @@ const services = [
     description:
       "Make your brand easy to find and explore on a busy show floor. We design exhibition stands and branded spaces around the story or product you want to showcase.",
     tags: ["Exhibition stands", "Demo zones", "Branded environments"],
-    image: "/assets/images/exhib.png",
+    image: "/assets/images-webp/services/exhib.webp",
     alt: "Contemporary exhibition booth",
     subject: "Exhibitions & Spatial Design enquiry",
   },
@@ -60,7 +60,7 @@ const services = [
     description:
       "Build the programme around your guests, venue and goals. We bring together the setting, agenda and on-ground details for business gatherings and curated corporate experiences.",
     tags: ["Business meetings", "Corporate offsites", "Curated evenings"],
-    image: "/assets/images/mice.png",
+    image: "/assets/images-webp/services/mice.webp",
     alt: "Elegant corporate dinner with warm lighting",
     subject: "MICE & Curated Experiences enquiry",
   },
@@ -114,9 +114,7 @@ function ServiceCard({ service, index }) {
           className="aspect-[1.55] w-full object-cover transition-transform duration-700 group-hover:scale-105"
         />
 
-        <span className="absolute bottom-5 left-5 z-20 rounded-full border border-white/30 bg-[#17121F]/55 px-4 py-2 text-xs font-semibold tracking-wider text-white backdrop-blur-md">
-          IMPREXIVE / {service.number}
-        </span>
+        
       </motion.div>
 
       {/* Content */}
@@ -236,7 +234,7 @@ export default function WhatWeDo() {
 
             <div className="relative overflow-hidden rounded-2xl border border-[#e7dcf9] bg-white shadow-[0_24px_70px_rgba(62,31,100,0.16)]">
               <img
-                src="/assets/images/bigpic.png"
+                src="/assets/images-webp/services/bigpic.webp"
                 alt="Corporate conference stage lit in violet and amber"
                 className="aspect-[1.25] w-full object-cover"
               />

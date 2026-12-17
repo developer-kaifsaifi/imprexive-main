@@ -20,7 +20,7 @@ const experiences = [
   },
   {
     category: "Etihad Charlotte Event",
-    type: "Brand experiences",
+    type: "Celebrations",
     images: [
       "/assets/images-webp/etihad/1.webp",
       "/assets/images-webp/etihad/2.webp",
@@ -50,7 +50,7 @@ const experiences = [
   },
   {
     category: "Salesforce Ai Summit",
-    type: "Celebrations",
+    type: "Business",
     images: [
       "/assets/images-webp/SF_Ai_summit/09-Agentforce-Booth-Welcome-HD.jpg.webp",
       "/assets/images-webp/SF_Ai_summit/10-Salesforce-Booth-Interior-HD.jpg.webp",
@@ -102,7 +102,7 @@ const experiences = [
   },
   {
     category: "ServiceNow AI Day",
-    type: "Celebrations",
+    type: "Business",
     images: [
       "/assets/images-webp/servicenow/1.webp",
       "/assets/images-webp/servicenow/2.webp",
@@ -130,7 +130,7 @@ const experiences = [
   },
   {
     category: "Etihad x Tolly Gala Night Event",
-    type: "Brand experiences",
+    type: "Celebrations",
     images: [
       "/assets/images-webp/etihadxtolla/1.webp",
       "/assets/images-webp/etihadxtolla/2.webp",
