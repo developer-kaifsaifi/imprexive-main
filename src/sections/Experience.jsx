@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { motion, AnimatePresence, useReducedMotion } from "motion/react";
 
 import { Swiper, SwiperSlide } from "swiper/react";
@@ -9,9 +9,7 @@ import "swiper/css";
 const experiences = [
   {
     category: "Salesforce Executive Dinner",
-    title: "A stage for what’s next.",
-    subtitle: "Conferences & leadership experiences",
-    type: "Business",
+    type: "Celebrations",
     images: [
       "/assets/images-webp/salesforce-exec-dinner/02-Circle-of-Trust-Registration-HD.jpg.webp",
       "/assets/images-webp/salesforce-exec-dinner/01-Circle-of-Trust-Entrance-HD.jpg.webp",
@@ -22,8 +20,6 @@ const experiences = [
   },
   {
     category: "Etihad Charlotte Event",
-    title: "Step into the brand.",
-    subtitle: "Exhibitions & experiential spaces",
     type: "Brand experiences",
     images: [
       "/assets/images-webp/etihad/1.webp",
@@ -35,8 +31,6 @@ const experiences = [
   },
   {
     category: "Dev Rev GFF Booth",
-    title: "A stage for what’s next.",
-    subtitle: "Conferences & leadership experiences",
     type: "Business",
     images: [
       "/assets/images-webp/devrev/06-DevRev-Booth-CX-HD.jpg.webp",
@@ -47,9 +41,7 @@ const experiences = [
   },
   {
     category: "Salesforce Booth",
-    title: "Make the moment matter.",
-    subtitle: "Celebrations & curated evenings",
-    type: "Celebrations",
+    type: "Business",
     images: [
       "/assets/images-webp/Salesforce_GFF_Booth/SF_3.webp",
       "/assets/images-webp/Salesforce_GFF_Booth/SF_2.webp",
@@ -58,9 +50,7 @@ const experiences = [
   },
   {
     category: "Salesforce Ai Summit",
-    title: "A stage for what’s next.",
-    subtitle: "Conferences & leadership experiences",
-    type: "Business",
+    type: "Celebrations",
     images: [
       "/assets/images-webp/SF_Ai_summit/09-Agentforce-Booth-Welcome-HD.jpg.webp",
       "/assets/images-webp/SF_Ai_summit/10-Salesforce-Booth-Interior-HD.jpg.webp",
@@ -69,9 +59,7 @@ const experiences = [
   },
   {
     category: "OPPo Study tour 2026",
-    title: "A stage for what’s next.",
-    subtitle: "Conferences & leadership experiences",
-    type: "Business",
+    type: "Brand experiences",
     images: [
       "/assets/images-webp/oppo/03-OPPO-Study-Tour-Students-HD.jpg.webp",
       "/assets/images-webp/oppo/04-OPPO-Study-Tour-Team-HD.jpg.webp",
@@ -80,8 +68,6 @@ const experiences = [
   },
   {
     category: "RIB Unite India",
-    title: "A stage for what’s next.",
-    subtitle: "Conferences & leadership experiences",
     type: "Business",
     images: [
       "/assets/images-webp/RIB/01-RIB-Unite-India-Panel-HD.jpg.webp",
@@ -90,8 +76,6 @@ const experiences = [
   },
   {
     category: "Autodesk Tech Connect",
-    title: "A stage for what’s next.",
-    subtitle: "Conferences & leadership experiences",
     type: "Business",
     images: [
       "/assets/images-webp/autodesk/1.webp",
@@ -100,8 +84,6 @@ const experiences = [
   },
   {
     category: "Akamai EXCLUSIVE EXECUTIVE EXPERIENCE",
-    title: "A stage for what’s next.",
-    subtitle: "Conferences & leadership experiences",
     type: "Business",
     images: [
       "/assets/images-webp/akamai/1.webp",
@@ -111,8 +93,6 @@ const experiences = [
   },
   {
     category: "TrendAI Spark Event",
-    title: "A stage for what’s next.",
-    subtitle: "Conferences & leadership experiences",
     type: "Business",
     images: [
       "/assets/images-webp/TrendAi/1.webp",
@@ -122,9 +102,7 @@ const experiences = [
   },
   {
     category: "ServiceNow AI Day",
-    title: "A stage for what’s next.",
-    subtitle: "Conferences & leadership experiences",
-    type: "Business",
+    type: "Celebrations",
     images: [
       "/assets/images-webp/servicenow/1.webp",
       "/assets/images-webp/servicenow/2.webp",
@@ -134,12 +112,39 @@ const experiences = [
   },
   {
     category: "GFF Cockroach DB Booth",
-    title: "A stage for what’s next.",
-    subtitle: "Conferences & leadership experiences",
     type: "Business",
     images: [
       "/assets/images-webp/CBD/1.webp",
       "/assets/images-webp/CBD/2.webp",
+    ],
+  },
+  {
+    category: "Herbalife FBB",
+    type: "Celebrations",
+    images: [
+      "/assets/images-webp/herbalife/1.webp",
+      "/assets/images-webp/herbalife/2.webp",
+      "/assets/images-webp/herbalife/3.webp",
+      "/assets/images-webp/herbalife/4.webp",
+    ],
+  },
+  {
+    category: "Etihad x Tolly Gala Night Event",
+    type: "Brand experiences",
+    images: [
+      "/assets/images-webp/etihadxtolla/1.webp",
+      "/assets/images-webp/etihadxtolla/2.webp",
+      "/assets/images-webp/etihadxtolla/3.webp",
+      "/assets/images-webp/etihadxtolla/4.webp",
+    ],
+  },
+  {
+    category: "Etihad F1 Activation",
+    type: "Brand experiences",
+    images: [
+      "/assets/images-webp/etihadF1/1.webp",
+      "/assets/images-webp/etihadF1/2.webp",
+      "/assets/images-webp/etihadF1/3.webp",
     ],
   },
 ];
@@ -157,50 +162,60 @@ const gradient =
 const INITIAL_COUNT = 6;
 
 function ExperienceCard({ item, reduceMotion }) {
-  const [paused, setPaused] = useState(false);
+  const swiperRef = useRef(null);
+
+  const handleMouseEnter = () => {
+    const swiper = swiperRef.current;
+    if (!swiper || item.images.length <= 1 || reduceMotion) return;
+
+    if (swiper.autoplay) {
+      swiper.autoplay.start();
+    }
+    if (!swiper.animating) {
+      swiper.slideNext(800);
+    }
+  };
+
+  const handleMouseLeave = () => {
+    const swiper = swiperRef.current;
+    if (!swiper) return;
+
+    if (swiper.autoplay) {
+      swiper.autoplay.stop();
+    }
+    swiper.slideToLoop(0, 500);
+  };
 
   return (
     <motion.article
-      layout
-      initial={{
-        opacity: 0,
-        y: reduceMotion ? 0 : 24,
-      }}
-      animate={{
-        opacity: 1,
-        y: 0,
-      }}
-      exit={{
-        opacity: 0,
-        y: reduceMotion ? 0 : -12,
-      }}
-      transition={{
-        duration: reduceMotion ? 0 : 0.45,
-        ease: [0.22, 1, 0.36, 1],
-      }}
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      transition={{ duration: reduceMotion ? 0 : 0.2 }}
       className="min-w-0"
     >
-      {/* Image Slider */}
+      {/* Image Slider (Swipe on Hover) */}
       <div
         className="group relative overflow-hidden rounded-sm bg-[#F4F5F8]"
-        onMouseEnter={() => setPaused(true)}
-        onMouseLeave={() => setPaused(false)}
+        onMouseEnter={handleMouseEnter}
+        onMouseLeave={handleMouseLeave}
       >
         <Swiper
           modules={[Autoplay]}
+          onSwiper={(instance) => {
+            swiperRef.current = instance;
+            if (instance.autoplay) {
+              instance.autoplay.stop();
+            }
+          }}
           slidesPerView={1}
           spaceBetween={0}
           loop={item.images.length > 1}
-          speed={1000}
-          autoplay={
-            reduceMotion
-              ? false
-              : {
-                  delay: 2200,
-                  disableOnInteraction: false,
-                  pauseOnMouseEnter: true,
-                }
-          }
+          speed={900}
+          autoplay={{
+            delay: 1600,
+            disableOnInteraction: false,
+          }}
           allowTouchMove={true}
           grabCursor={true}
           className="experience-swiper w-full"
@@ -210,8 +225,8 @@ function ExperienceCard({ item, reduceMotion }) {
               <div className="h-[240px] w-full overflow-hidden bg-[#F4F5F8] sm:h-[260px] lg:h-[280px]">
                 <img
                   src={image}
-                  alt={`${item.title} - ${index + 1}`}
-                  loading="lazy"
+                  alt={`${item.category} - ${index + 1}`}
+                  loading={index === 0 ? "eager" : "lazy"}
                   decoding="async"
                   draggable="false"
                   className="h-full w-full object-cover object-center"
@@ -223,37 +238,14 @@ function ExperienceCard({ item, reduceMotion }) {
 
         {/* Category Badge */}
         <span
-          className="pointer-events-none absolute uppercase left-3 top-3 z-10 max-w-[calc(100%-24px)] px-3 py-2 font-dm text-[9px] font-semibold tracking-[0.08em] text-white sm:left-4 sm:top-4"
+          className="pointer-events-none absolute left-3 top-3 z-10 max-w-[calc(100%-24px)] px-3 py-2 font-dm text-[9px] font-semibold uppercase tracking-[0.08em] text-white sm:left-4 sm:top-4"
           style={{
             backgroundImage: gradient,
           }}
         >
           {item.category}
         </span>
-
-        {/* Pause Indicator */}
-        <AnimatePresence>
-          {paused && (
-            <motion.div
-              initial={{ opacity: 0, y: 5 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: 5 }}
-              className="absolute bottom-3 right-3 z-10 rounded-full bg-black/50 px-3 py-1.5 font-dm text-[10px] text-white backdrop-blur-sm"
-            >
-              Paused
-            </motion.div>
-          )}
-        </AnimatePresence>
       </div>
-
-      {/* Content */}
-      <h3 className="mt-4 font-manrope text-xl font-bold leading-tight tracking-tight text-[#101010] sm:text-2xl">
-        {item.title}
-      </h3>
-
-      <p className="mt-2 font-dm text-sm leading-relaxed text-[#737D8D]">
-        {item.subtitle}
-      </p>
     </motion.article>
   );
 }
@@ -275,6 +267,7 @@ export default function Experience() {
   const hasMore = filtered.length > INITIAL_COUNT;
 
   const handleCategoryChange = (category) => {
+    if (category === active) return;
     setActive(category);
     setShowAll(false);
   };
@@ -297,7 +290,7 @@ export default function Experience() {
   return (
     <section
       id="experiences"
-      className="w-full overflow-hidden bg-white px-5 py-14 text-[#101010] sm:px-8 sm:py-16 md:px-12 lg:px-16 lg:py-20 xl:px-24"
+      className="w-full overflow-x-clip bg-white px-5 py-14 text-[#101010] sm:px-8 sm:py-16 md:px-12 lg:px-16 lg:py-20 xl:px-24"
     >
       <div className="mx-auto max-w-[1440px]">
         {/* Heading */}
@@ -387,30 +380,11 @@ export default function Experience() {
         </motion.div>
 
         {/* Experience Cards */}
-        <AnimatePresence mode="wait" initial={false}>
-          <motion.div
-            key={active}
-            initial={{
-              opacity: 0,
-              y: reduceMotion ? 0 : 12,
-            }}
-            animate={{
-              opacity: 1,
-              y: 0,
-            }}
-            exit={{
-              opacity: 0,
-              y: reduceMotion ? 0 : -8,
-            }}
-            transition={{
-              duration: reduceMotion ? 0 : 0.3,
-              ease: "easeOut",
-            }}
-            className="mt-7"
-          >
-            {displayedExperiences.length > 0 ? (
-              <>
-                <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
+        <div className="mt-7">
+          {displayedExperiences.length > 0 ? (
+            <>
+              <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
+                <AnimatePresence initial={false}>
                   {displayedExperiences.map((item) => (
                     <ExperienceCard
                       key={item.category}
@@ -418,31 +392,31 @@ export default function Experience() {
                       reduceMotion={reduceMotion}
                     />
                   ))}
-                </div>
+                </AnimatePresence>
+              </div>
 
-                {/* Explore More Button */}
-                {hasMore && (
-                  <div className="mt-10 flex justify-center">
-                    <motion.button
-                      type="button"
-                      onClick={() => setShowAll((prev) => !prev)}
-                      whileHover={reduceMotion ? {} : { scale: 1.03 }}
-                      whileTap={reduceMotion ? {} : { scale: 0.97 }}
-                      className="rounded-full px-7 py-3 font-dm text-sm font-semibold text-white transition-opacity hover:opacity-90"
-                      style={{ background: gradient }}
-                    >
-                      {showAll ? "Show less" : "Explore more"}
-                    </motion.button>
-                  </div>
-                )}
-              </>
-            ) : (
-              <p className="py-10 font-dm text-[#737D8D]">
-                No experiences found.
-              </p>
-            )}
-          </motion.div>
-        </AnimatePresence>
+              {/* Explore More Button */}
+              {hasMore && (
+                <div className="mt-10 flex justify-center">
+                  <motion.button
+                    type="button"
+                    onClick={() => setShowAll((prev) => !prev)}
+                    whileHover={reduceMotion ? {} : { scale: 1.03 }}
+                    whileTap={reduceMotion ? {} : { scale: 0.97 }}
+                    className="rounded-full px-7 py-3 font-dm text-sm font-semibold text-white transition-opacity hover:opacity-90"
+                    style={{ background: gradient }}
+                  >
+                    {showAll ? "Show less" : "Explore more"}
+                  </motion.button>
+                </div>
+              )}
+            </>
+          ) : (
+            <p className="py-10 font-dm text-[#737D8D]">
+              No experiences found.
+            </p>
+          )}
+        </div>
       </div>
     </section>
   );
