@@ -10,7 +10,7 @@ import {
 const testimonials = [
   {
     id: 1,
-    name: "Udit Agarwal",
+    name: "Udit Agarwal", 
     company: "Global Head of Partnerships & Marketing, Exotel",
     feedback: [
       "Imprexive has been a valued end-to-end marketing partner to Exotel, supporting our marketing initiatives across events, exhibitions, brand activations and digital storytelling. Their ability to seamlessly integrate digital marketing with impactful on-ground brand experiences enables us to build and maintain a consistent brand presence across multiple customer touchpoints.",
@@ -68,7 +68,7 @@ const testimonials = [
   {
     id: 8,
     name: "Adishri Charla",
-    company: "Senior Vice President – Marketing, peoplestrong",
+    company: "Senior Vice President – Marketing, Peoplestrong",
     feedback: [
       "Imprexive has been a collaborative partner in bringing our marketing ideas to life across events and exhibitions. From managing campaign execution to translating our brand objectives into engaging experiences, the team brings together creative thinking, coordination and on-ground delivery. Their ability to support both digital and physical brand touchpoints makes them a valuable partner in bringing our initiatives to life.",
     ],
@@ -171,8 +171,8 @@ style={{
               <div className="mt-6 flex flex-col items-center">
                 
 
-                <h3 className="mt-3 font-manrope text-base font-bold sm:text-lg">
-                  {current.name}, {current.company}
+                <h3 className="mt-3 font-manrope text-base md:text-2xl font-bold sm:text-lg">
+                  {current.name},<br/> <span className="font-semibold text-sm ">{current.company}</span>
                 </h3>
               </div>
             </motion.div>

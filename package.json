@@ -17,6 +17,8 @@
     "react": "^19.2.8",
     "react-dom": "^19.2.8",
     "react-router-dom": "^7.18.4",
+    "sharp": "^0.35.6",
+    "swiper": "^14.5.0",
     "tailwindcss": "^4.3.3"
   },
   "devDependencies": {
