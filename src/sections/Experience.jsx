@@ -211,6 +211,8 @@ function ExperienceCard({ item, reduceMotion }) {
           slidesPerView={1}
           spaceBetween={0}
           loop={item.images.length > 1}
+          watchSlidesProgress={true}
+          lazyPreloadPrevNext={1}
           speed={900}
           autoplay={{
             delay: 1600,

@@ -1,16 +1,10 @@
-
 import { useEffect, useState } from "react";
-import {
-  AnimatePresence,
-  motion,
-  useReducedMotion,
-} from "motion/react";
-
+import { motion, useReducedMotion } from "motion/react";
 
 const testimonials = [
   {
     id: 1,
-    name: "Udit Agarwal", 
+    name: "Udit Agarwal",
     company: "Global Head of Partnerships & Marketing, Exotel",
     feedback: [
       "Imprexive has been a valued end-to-end marketing partner to Exotel, supporting our marketing initiatives across events, exhibitions, brand activations and digital storytelling. Their ability to seamlessly integrate digital marketing with impactful on-ground brand experiences enables us to build and maintain a consistent brand presence across multiple customer touchpoints.",
@@ -93,18 +87,14 @@ const testimonials = [
   },
 ];
 
-
 const gradient =
   "linear-gradient(90deg,#7334E4 0%,#8B31D3 23%,#B52BB5 42%,#ED2689 61%,#FF9222 100%)";
 
 export default function Testimonials() {
   const [activeIndex, setActiveIndex] = useState(0);
   const reduceMotion = useReducedMotion();
-
-  const current = testimonials[activeIndex];
   const total = testimonials.length;
 
-  // Auto slide every 5 seconds
   useEffect(() => {
     if (reduceMotion || total <= 1) return;
 
@@ -118,7 +108,6 @@ export default function Testimonials() {
   return (
     <section className="bg-white px-5 py-16 sm:px-8 sm:py-20 lg:px-14">
       <div className="mx-auto max-w-[1440px]">
-
         {/* Heading */}
         <div className="mb-8 text-center">
           <h2 className="font-manrope text-3xl font-extrabold tracking-tight text-[#17151D] sm:text-4xl lg:text-5xl">
@@ -137,46 +126,53 @@ export default function Testimonials() {
           </p>
         </div>
 
-        {/* Testimonial Card */}
-        <div className="relative mx-auto lg:mx-48 flex min-h-[380px] items-center justify-center overflow-hidden rounded-2xl px-5 py-8 text-center text-white shadow-sm sm:min-h-[360px] sm:px-10 sm:py-10 lg:min-h-[340px] lg:px-16 lg:py-12"
-style={{
-  background:
-    "linear-gradient(90deg,#7334E4 0%,#8B31D3 23%,#B52BB5 42%,#ED2689 61%,#FF9222 100%)",
-}} >
+        {/* Testimonial Card with locked height via overlapping grid */}
+        <div
+          className="relative mx-auto grid rounded-2xl px-5 py-8 text-center text-white shadow-sm sm:px-10 sm:py-10 lg:mx-24 lg:px-16 lg:py-12 xl:mx-48"
+          style={{ background: gradient }}
+        >
+          {testimonials.map((item, index) => {
+            const isActive = index === activeIndex;
 
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={current.id}
-              initial={
-                reduceMotion ? false : { opacity: 0, y: 15 }
-              }
-              animate={{ opacity: 1, y: 0 }}
-              exit={
-                reduceMotion ? undefined : { opacity: 0, y: -15 }
-              }
-              transition={{
-                duration: 0.35,
-                ease: "easeOut",
-              }}
-              className="mx-auto w-full max-w-[1100px]"
-            >
-              {/* Feedback */}
-              <div className="space-y-5 font-dm text-sm leading-6 text-white/95 sm:text-base sm:leading-7">
-                {current.feedback.map((paragraph, index) => (
-                  <p key={index}>{paragraph}</p>
-                ))}
-              </div>
+            return (
+              <motion.div
+                key={item.id}
+                aria-hidden={!isActive}
+                initial={false}
+                animate={
+                  reduceMotion
+                    ? { opacity: isActive ? 1 : 0 }
+                    : {
+                        opacity: isActive ? 1 : 0,
+                        y: isActive ? 0 : 12,
+                      }
+                }
+                transition={{
+                  duration: 0.35,
+                  ease: "easeOut",
+                }}
+                className={`col-start-1 row-start-1 mx-auto flex w-full max-w-[1100px] flex-col items-center justify-center ${
+                  isActive ? "pointer-events-auto z-10" : "pointer-events-none z-0"
+                }`}
+              >
+                <div className="space-y-5 font-dm text-sm leading-6 text-white/95 sm:text-base sm:leading-7">
+                  {item.feedback.map((paragraph, pIndex) => (
+                    <p key={pIndex}>{paragraph}</p>
+                  ))}
+                </div>
 
-              {/* Client Profile */}
-              <div className="mt-6 flex flex-col items-center">
-                
-
-                <h3 className="mt-3 font-manrope text-base md:text-2xl font-bold sm:text-lg">
-                  {current.name},<br/> <span className="font-semibold text-sm ">{current.company}</span>
-                </h3>
-              </div>
-            </motion.div>
-          </AnimatePresence>
+                <div className="mt-6 flex flex-col items-center">
+                  <h3 className="mt-3 font-manrope text-base font-bold sm:text-lg md:text-2xl">
+                    {item.name},
+                    <br />
+                    <span className="text-sm font-semibold">
+                      {item.company}
+                    </span>
+                  </h3>
+                </div>
+              </motion.div>
+            );
+          })}
         </div>
 
         {/* Dot Navigation */}
@@ -201,7 +197,6 @@ style={{
             />
           ))}
         </div>
-
       </div>
     </section>
   );
