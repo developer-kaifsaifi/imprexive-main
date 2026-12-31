@@ -81,15 +81,39 @@ html::-webkit-scrollbar-thumb {
 }
 
 
-@media (pointer: fine) {
-  html,
-  body,
-  a,
-  button,
-  input,
-  textarea,
-  select,
-  [role="button"] {
-    cursor: none !important;
-  }
+
+/* =================================
+   IMPREXIVE CUSTOM CURSOR
+================================= */
+
+html,
+body,
+#root {
+  cursor: none !important;
 }
+
+a,
+button,
+input,
+textarea,
+select,
+[role="button"],
+.link {
+  cursor: none !important;
+}
+
+/* Prevent cursor interference */
+.custom-cursor {
+  pointer-events: none;
+  position: fixed;
+  z-index: 999999;
+}
+
+
+body,
+body * {
+  cursor: none !important;
+}
+
+
+

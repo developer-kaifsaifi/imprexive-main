@@ -1,10 +1,12 @@
 
 import { lazy, Suspense } from "react";
-import { Routes, Route } from "react-router-dom";
+import { Routes, Route, useLocation } from "react-router-dom";
 
+// Main Website
+import CampaignList from "./modules/campaign/admin/CampaignList.jsx";
+import CreateCampaign from "./modules/campaign/admin/CreateCampaign.jsx";
 import MainLayout from "./pages/MainLayout.jsx";
 import About from "./pages/About.jsx";
-import MeetOurTeam from "./components/MeetOurTeam.jsx";
 import Services from "./components/Services.jsx";
 import ExperiencePage from "./pages/ExperiencePage.jsx";
 import Contact from "./sections/Contact.jsx";
@@ -14,9 +16,12 @@ import ScrollToTop from "./components/ScrollToTop.jsx";
 import Privacy from "./components/Privacy.jsx";
 import Terms from "./components/Terms.jsx";
 import Login from "./pages/Login.jsx";
-import CustomCursor from "./components/CustomCursor.jsx";
-import AdminDashboard from "./pages/AdminDashboard.jsx";
 
+// Admin
+import AdminDashboard from "./pages/AdminDashboard.jsx";
+import ProtectedRoute from "./components/Auth/ProtectedRoute.jsx";
+
+// Inventory
 import InventoryLayout from "./pages/Inventory/InventoryLayout.jsx";
 import InventoryDashboard from "./pages/Inventory/InventoryDashboard.jsx";
 import StockEntry from "./pages/Inventory/StockEntry.jsx";
@@ -24,11 +29,24 @@ import StockDispatch from "./pages/Inventory/StockDispatch.jsx";
 import StockReturn from "./pages/Inventory/StockReturns.jsx";
 import StockHistory from "./pages/Inventory/StockHistory.jsx";
 
+// Courier
 import Courier from "./pages/Courier.jsx";
-import ProtectedRoute from "./components/Auth/ProtectedRoute.jsx";
+
+// Campaign
+import CampaignLayout from "./modules/campaign/admin/CampaignLayout.jsx";
+import CampaignDashboard from "./modules/campaign/admin/CampaignDashboard.jsx";
+import CampaignDetails from "./modules/campaign/admin/CampaignDetails.jsx";
+import EditCampaign from "./modules/campaign/admin/EditCampaign.jsx";
+import Registrations from "./modules/campaign/admin/Registrations.jsx";
+
+// Public Campaign Landing Page
+import ServiceNowLandingPage from "./modules/campaign/public/ServiceNowLandingPage.jsx";
+
+// Global Components
 import LaunchIntro from "./components/LaunchIntro.jsx";
+import SmoothCursor from "./components/ui/smooth-cursor.jsx";
 
-
+// Role Permissions
 const INVENTORY_VIEW_ROLES = [
   "ADMIN",
   "INVENTORY_MANAGER",
@@ -46,18 +64,37 @@ const COURIER_ROLES = [
   "COURIER_MANAGER",
 ];
 
+const CAMPAIGN_ROLES = [
+  "ADMIN",
+  "BUSINESS_HEAD",
+];
+
+// Lazy Loading
 const HomeLayout = lazy(() => import("./pages/HomeLayout.jsx"));
 
 export default function App() {
+  const location = useLocation();
+
+  // Standalone campaign landing page detection
+  const isCampaignPage = location.pathname.startsWith("/campaign/");
+
   return (
     <>
-     <LaunchIntro/>
-      <ScrollToTop />
-      <CustomCursor />
+      {/* IMPREXIVE Global Components */}
+      {!isCampaignPage && <LaunchIntro />}
+
+      {!isCampaignPage && <ScrollToTop />}
+
+      {!isCampaignPage && <SmoothCursor />}
 
       <Routes>
-        {/* Main Website */}
+
+        {/* =========================================
+            MAIN WEBSITE
+        ========================================= */}
+
         <Route element={<MainLayout />}>
+
           <Route
             path="/"
             element={
@@ -68,14 +105,20 @@ export default function App() {
           />
 
           <Route path="/about" element={<About />} />
+
           <Route path="/services" element={<Services />} />
+
           <Route path="/experience" element={<ExperiencePage />} />
+
           <Route path="/contact" element={<Contact />} />
+
           <Route path="/privacy" element={<Privacy />} />
+
           <Route path="/terms" element={<Terms />} />
-          <Route path="/team" element={<MeetOurTeam />} />
+
           <Route path="/login" element={<Login />} />
 
+          {/* Courier */}
           <Route
             path="/admin/courier"
             element={
@@ -86,19 +129,79 @@ export default function App() {
           />
 
           <Route path="*" element={<NotFound />} />
+
         </Route>
 
-<Route
-  path="/admin"
-  element={
-    <ProtectedRoute allowedRoles={["ADMIN"]}>
-      <AdminDashboard />
-    </ProtectedRoute>
-  }
-/>
+        {/* =========================================
+            ADMIN DASHBOARD
+        ========================================= */}
 
+        <Route
+          path="/admin"
+          element={
+            <ProtectedRoute allowedRoles={["ADMIN"]}>
+              <AdminDashboard />
+            </ProtectedRoute>
+          }
+        />
 
-        {/* Inventory */}
+        {/* =========================================
+            CAMPAIGN MODULE
+            ADMIN + BUSINESS_HEAD
+        ========================================= */}
+
+        <Route
+          path="/admin/campaign"
+          element={
+            <ProtectedRoute allowedRoles={CAMPAIGN_ROLES}>
+              <CampaignLayout />
+            </ProtectedRoute>
+          }
+        >
+          <Route
+            index
+            element={<CampaignDashboard />}
+          />
+
+          <Route
+            path="campaigns"
+            element={<CampaignList />}
+          />
+
+          <Route
+            path="create"
+            element={
+              <ProtectedRoute allowedRoles={["ADMIN"]}>
+                <CreateCampaign />
+              </ProtectedRoute>
+            }
+          />
+
+          <Route
+            path="campaigns/:id/edit"
+            element={
+              <ProtectedRoute allowedRoles={["ADMIN"]}>
+                <EditCampaign />
+              </ProtectedRoute>
+            }
+          />
+
+          <Route
+            path="registrations"
+            element={<Registrations />}
+          />
+
+          <Route
+            path="campaigns/:id"
+            element={<CampaignDetails />}
+          />
+
+        </Route>
+
+        {/* =========================================
+            INVENTORY MODULE
+        ========================================= */}
+
         <Route
           path="/admin/inventory"
           element={
@@ -107,7 +210,11 @@ export default function App() {
             </ProtectedRoute>
           }
         >
-          <Route index element={<InventoryDashboard />} />
+
+          <Route
+            index
+            element={<InventoryDashboard />}
+          />
 
           <Route
             path="entry"
@@ -136,8 +243,23 @@ export default function App() {
             }
           />
 
-          <Route path="history" element={<StockHistory />} />
+          <Route
+            path="history"
+            element={<StockHistory />}
+          />
+
         </Route>
+
+        {/* =========================================
+            STANDALONE PUBLIC CAMPAIGN LANDING PAGE
+            No IMPREXIVE Header / Footer / Cursor
+        ========================================= */}
+
+        <Route
+          path="/campaign/:slug"
+          element={<ServiceNowLandingPage />}
+        />
+
       </Routes>
     </>
   );

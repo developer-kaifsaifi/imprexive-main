@@ -3,7 +3,6 @@ import React from "react";
 import { motion } from "motion/react";
 import {
   ArrowUpRight,
-  
   Sparkles,
 } from "lucide-react";
 import GradientButton from "../components/GradientButton.jsx";
@@ -67,11 +66,11 @@ const services = [
 ];
 
 const navItems = [
-  { label: "Corporate Events", id: "corporate-events" },
-  { label: "Brand Activations", id: "brand-activations" },
-  { label: "Exhibitions", id: "exhibitions" },
-  { label: "Creative & Marketing", id: "creative-marketing" },
-  { label: "MICE", id: "mice" },
+  { label: "Corporate Events" },
+  { label: "Brand Activations" },
+  { label: "Exhibitions" },
+  { label: "Creative & Marketing" },
+  { label: "MICE" },
 ];
 
 const fadeUp = {
@@ -113,8 +112,6 @@ function ServiceCard({ service, index }) {
           loading="lazy"
           className="aspect-[1.55] w-full object-cover transition-transform duration-700 group-hover:scale-105"
         />
-
-        
       </motion.div>
 
       {/* Content */}
@@ -123,7 +120,9 @@ function ServiceCard({ service, index }) {
           <span className="text-sm font-bold tracking-[0.2em] text-[#8736d5]">
             {service.number}
           </span>
+
           <span className="h-px w-12 bg-gradient-to-r from-[#7334E4] to-[#FF9222]" />
+
           <span className="text-xs font-extrabold uppercase tracking-[0.15em] text-[#5d5368]">
             What we do
           </span>
@@ -155,6 +154,7 @@ function ServiceCard({ service, index }) {
           className="group inline-flex items-center gap-3 font-dm text-sm font-bold text-[#17121F] transition-colors hover:text-[#8736d5]"
         >
           Enquire about this service
+
           <span className="flex h-9 w-9 items-center justify-center rounded-full border border-[#d9c8f5] bg-[#f8f4ff] transition-all duration-300 group-hover:border-[#8736d5] group-hover:bg-[#8736d5] group-hover:text-white">
             <ArrowUpRight
               size={17}
@@ -170,6 +170,7 @@ function ServiceCard({ service, index }) {
 export default function WhatWeDo() {
   return (
     <main className="overflow-x-clip bg-[#FCFAFF] font-dm text-[#17121F] antialiased">
+
       {/* HERO */}
       <section className="relative isolate overflow-hidden bg-[radial-gradient(ellipse_at_top_left,rgba(115,52,228,0.13),transparent_48%),radial-gradient(ellipse_at_top_right,rgba(237,38,137,0.10),transparent_42%),#f8f4ff] px-5 pb-16 pt-20 sm:px-8 sm:pb-24 sm:pt-28 lg:px-12 lg:pb-32 lg:pt-32">
         <div className="mx-auto grid max-w-[1160px] items-center gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
@@ -183,8 +184,12 @@ export default function WhatWeDo() {
               },
             }}
           >
-            <motion.div variants={fadeUp} className="mb-6 flex items-center gap-2.5">
+            <motion.div
+              variants={fadeUp}
+              className="mb-6 flex items-center gap-2.5"
+            >
               <Sparkles size={16} className="text-[#8736d5]" />
+
               <span className="font-dm text-sm font-extrabold uppercase tracking-[0.15em] text-[#8736d5]">
                 What we do
               </span>
@@ -195,6 +200,7 @@ export default function WhatWeDo() {
               className="mb-7 max-w-3xl font-manrope text-[clamp(2.75rem,6.5vw,5.125rem)] font-bold leading-[1.02] tracking-[-0.055em] text-[#17121F]"
             >
               Big-picture thinking.
+
               <span
                 style={{
                   backgroundImage:
@@ -216,9 +222,8 @@ export default function WhatWeDo() {
             </motion.p>
 
             <motion.div variants={fadeUp}>
-              <GradientButton href="#services">
-                Explore our services
-                
+              <GradientButton href="/experience">
+                Explore our works
               </GradientButton>
             </motion.div>
           </motion.div>
@@ -245,6 +250,7 @@ export default function WhatWeDo() {
                 <p className="font-manrope text-xl font-bold text-white sm:text-2xl">
                   Ideas into experiences.
                 </p>
+
                 <p className="mt-2 font-dm text-sm text-white/80">
                   Strategy. Creativity. Execution.
                 </p>
@@ -254,20 +260,19 @@ export default function WhatWeDo() {
         </div>
       </section>
 
-      {/* SERVICE NAVIGATION */}
+      {/* SERVICE CATEGORIES - NON CLICKABLE */}
       <section
         id="services"
         className="border-y border-[#ece3fa] bg-[#f8f4ff]/80 px-5 py-5 sm:px-8 lg:px-12"
       >
         <div className="mx-auto flex max-w-[1160px] flex-wrap items-center gap-3">
           {navItems.map((item) => (
-            <a
-              key={item.id}
-              href={`#${item.id}`}
-              className="rounded-full border border-[#e2d6f7] bg-white px-4 py-2.5 font-dm text-xs font-semibold text-[#5d5368] transition-all duration-300 hover:border-[#8736d5] hover:bg-[#f3edff] hover:text-[#17121F] sm:text-sm"
+            <span
+              key={item.label}
+              className="rounded-full border border-[#e2d6f7] bg-white px-4 py-2.5 font-dm text-xs font-semibold text-[#5d5368] sm:text-sm"
             >
               {item.label}
-            </a>
+            </span>
           ))}
         </div>
       </section>
@@ -298,6 +303,7 @@ export default function WhatWeDo() {
           className="relative mx-auto max-w-[1160px] overflow-hidden rounded-2xl border border-[#eee4fb] bg-[#f3edff] px-7 py-12 shadow-[0_18px_60px_rgba(71,36,110,0.08)] sm:px-12 sm:py-16 lg:px-20 lg:py-20"
         >
           <div className="pointer-events-none absolute -right-20 -top-32 h-80 w-80 rounded-full bg-[#7334E4]/15 blur-[100px]" />
+
           <div className="pointer-events-none absolute -bottom-40 left-1/3 h-80 w-80 rounded-full bg-[#ED2689]/10 blur-[100px]" />
 
           <div className="relative z-10 flex flex-col justify-between gap-9 md:flex-row md:items-center">
@@ -317,7 +323,7 @@ export default function WhatWeDo() {
               </p>
             </div>
 
-            <GradientButton href="mailto:info@imprexive.com?subject=New%20project%20enquiry">
+            <GradientButton href="/contact">
               Start a conversation
             </GradientButton>
           </div>

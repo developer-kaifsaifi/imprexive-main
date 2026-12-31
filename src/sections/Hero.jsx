@@ -8,7 +8,9 @@ import {
   motion,
   useReducedMotion,
 } from "motion/react";
-import GradientButton from "../components/GradientButton.jsx";
+import GradientButton from "@/components/GradientButton";
+
+
 
 // Hero slides
 // Yahin se heading, description aur image update kar sakte ho.
@@ -26,35 +28,35 @@ const heroSlides = [
       "With bold ideas. Thoughtful details.",
       "And moments that mean something.",
     ],
-    image: "/assets/images/hero.webp",
+    image: "https://res.cloudinary.com/wqwbfkm4/image/upload/v1797913550/hero.webp",
   },
   {
     id: 2,
     heading: [
-      "Ideas that inspire.",
-      "Experiences that",
-      "make an impact.",
+      "Ideas that move brands.",
+      "Experiences that connect.",
+      "Impact that lasts.",
     ],
     description: [
-      "We turn creative thinking into reality.",
+      "We turn bold ideas into meaningful experiences.",
       "Every detail has a purpose.",
-      "Every moment tells a story.",
+      "Every experience leaves an impression.",
     ],
-    image: "/assets/images/hero_2.webp",
+    image: "https://res.cloudinary.com/wqwbfkm4/image/upload/v1797913550/hero_2.webp",
   },
   {
     id: 3,
     heading: [
-      "Ideas that inspire.",
-      "Experiences that",
-      "make an impact.",
+      "Bold ideas.",
+      "Seamless experiences.",
+      "Lasting impact.",
     ],
     description: [
-      "We turn creative thinking into reality.",
-      "Every detail has a purpose.",
-      "Every moment tells a story.",
+      "From brand experiences to business events.",
+      "We bring creativity and strategy together.",
+      "Turning every moment into an opportunity to connect.",
     ],
-    image: "/assets/images/hero_3.webp",
+    image: "https://res.cloudinary.com/wqwbfkm4/image/upload/v1797913550/hero_3.webp",
   },
   
   

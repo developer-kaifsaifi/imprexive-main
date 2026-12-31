@@ -1,8 +1,7 @@
 
-
-
 import { Link } from "react-router-dom";
 import { Mail, ArrowUpRight } from "lucide-react";
+import { FaFacebookF, FaInstagram, FaLinkedinIn } from "react-icons/fa";
 
 const gradient =
   "linear-gradient(90deg,#7334E4 0%,#8B31D3 23%,#B52BB5 42%,#ED2689 61%,#FF9222 100%)";
@@ -26,8 +25,25 @@ const quickLinks = [
   { label: "Who We Are", href: "/about" },
   { label: "What We Do", href: "/services" },
   { label: "Experiences", href: "/experience" },
-
   { label: "Contact", href: "/contact" },
+];
+
+const socialLinks = [
+  {
+    name: "Facebook",
+    href: "https://www.facebook.com/",
+    icon: FaFacebookF,
+  },
+  {
+    name: "Instagram",
+    href: "https://www.instagram.com/",
+    icon: FaInstagram,
+  },
+  {
+    name: "LinkedIn",
+    href: "https://www.linkedin.com/",
+    icon: FaLinkedinIn,
+  },
 ];
 
 export default function Footer() {
@@ -71,10 +87,9 @@ export default function Footer() {
 
       {/* Footer Information */}
       <div className="w-full max-w-[1200px] px-5 pb-10 sm:px-8">
-
         <div className="grid grid-cols-1 gap-10 border-t border-white/15 py-9 sm:grid-cols-2 sm:text-left lg:grid-cols-2">
 
-          {/* Email */}
+          {/* Email & Social Media */}
           <div className="flex flex-col items-center sm:items-start">
             <h3 className="mb-4 font-manrope text-base font-bold sm:text-lg">
               Get in Touch
@@ -88,15 +103,44 @@ export default function Footer() {
               info@imprexive.com
               <ArrowUpRight size={15} />
             </a>
+
+          {/* Social Media Icons */}
+<div className="mt-6 flex items-center gap-3">
+  {socialLinks.map((social) => {
+    const Icon = social.icon;
+
+    return (
+      <a
+        key={social.name}
+        href={social.href}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={social.name}
+        title={social.name}
+        className="group relative flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-full border border-white/20 text-white/75 transition-all duration-300 hover:-translate-y-1 hover:border-transparent hover:text-white"
+      >
+        {/* Gradient Background */}
+        <span
+          className="absolute inset-0 rounded-full opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+          style={{ background: gradient }}
+        />
+
+        {/* Social Icon */}
+        <Icon
+          size={17}
+          className="relative z-10"
+        />
+      </a>
+    );
+  })}
+</div>
           </div>
 
           {/* Quick Links */}
           <div className="flex flex-col items-center sm:items-end">
-            <h3 className="mb-4 font-manrope text-base font-bold sm:text-lg">
-              Quick Links
-            </h3>
+            
 
-            <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-3 sm:justify-end">
+            <div className="flex flex-col items-end justify-center gap-x-5 gap-y-2 sm:justify-end">
               {quickLinks.map((link) => (
                 <Link
                   key={link.href}
@@ -110,42 +154,33 @@ export default function Footer() {
           </div>
 
         </div>
-
       </div>
 
-      
-{/* Copyright */}
-<div className="w-full border-t border-white/10 px-5 py-6 sm:px-8 sm:py-7">
-  <p className="mx-auto max-w-4xl font-dm text-xs leading-6 text-white/75 sm:text-sm">
-    © Copyright {new Date().getFullYear()} - Imprexive Marketing
-    Solution Pvt. Ltd.
-  </p>
+      {/* Copyright */}
+      <div className="w-full border-t border-white/10 px-5 py-6 sm:px-8 sm:py-7">
+        <p className="mx-auto max-w-4xl font-dm text-xs leading-6 text-white/75 sm:text-sm">
+          © Copyright {new Date().getFullYear()} - Imprexive Marketing
+          Solution Pvt. Ltd.
+        </p>
 
-  <div className="mt-2 flex flex-wrap items-center justify-center gap-x-2 gap-y-2 font-dm text-xs text-white/75 sm:text-sm">
+        <div className="mt-2 flex flex-wrap items-center justify-center gap-x-2 gap-y-2 font-dm text-xs text-white/75 sm:text-sm">
+          <Link
+            to="/privacy"
+            className="transition-colors hover:text-white"
+          >
+            Privacy Policy
+          </Link>
 
-    <Link
-      to="/privacy"
-      className="transition-colors hover:text-white"
-    >
-      Privacy Policy
-    </Link>
+          <span aria-hidden="true">|</span>
 
-    <span aria-hidden="true">|</span>
-
-    <Link
-      to="/terms"
-      className="transition-colors hover:text-white"
-    >
-      Terms & Conditions
-    </Link>
-
-    
-
-    
-
-  </div>
-</div>
-
+          <Link
+            to="/terms"
+            className="transition-colors hover:text-white"
+          >
+            Terms & Conditions
+          </Link>
+        </div>
+      </div>
 
       {/* Bottom Gradient */}
       <div

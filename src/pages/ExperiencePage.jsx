@@ -1,8 +1,9 @@
 
+import FAQ from "@/components/FAQ";
+import GradientButton from "@/components/GradientButton";
+import Experience from "@/sections/Experience";
 import { motion, useReducedMotion } from "motion/react";
-import Experience from "../sections/Experience.jsx";
-import GradientButton from "../components/GradientButton.jsx";
-import FAQ from "../components/FAQ.jsx";
+
 
 const gradient =
   "linear-gradient(90deg,#7334E4 0%,#8B31D3 23%,#B52BB5 42%,#ED2689 61%,#FF9222 100%)";
@@ -63,6 +64,8 @@ function GradientText({ children }) {
     </motion.span>
   );
 }
+
+
 
 
 export default function ExperiencePage() {

@@ -2,7 +2,11 @@
 import { useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import { Link } from "react-router-dom";
-import GradientButton from "../components/GradientButton";
+import GradientButton from "@/components/GradientButton";
+
+// ==========================================
+// SERVICES
+// ==========================================
 
 const services = [
   "Corporate event",
@@ -12,8 +16,16 @@ const services = [
   "Other",
 ];
 
+// ==========================================
+// GRADIENT
+// ==========================================
+
 const gradient =
   "linear-gradient(90deg, #7334E4 0%, #8B31D3 23%, #B52BB5 42%, #ED2689 61%, #FF9222 100%)";
+
+// ==========================================
+// CONTACT COMPONENT
+// ==========================================
 
 export default function Contact() {
   const [formData, setFormData] = useState({
@@ -25,8 +37,11 @@ export default function Contact() {
     idea: "",
   });
 
-  const [status, setStatus] = useState("");
   const reduceMotion = useReducedMotion();
+
+  // ==========================================
+  // HANDLE INPUT CHANGE
+  // ==========================================
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -37,40 +52,9 @@ export default function Contact() {
     }));
   };
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
-
-    const brief = `
-IMPREXIVE — ENQUIRY BRIEF
-
-Name: ${formData.name}
-Company: ${formData.company}
-Email: ${formData.email}
-Project Type: ${formData.type}
-Timeline: ${formData.timeline}
-
-Project Details:
-${formData.idea}
-`;
-
-    const blob = new Blob([brief], {
-      type: "text/plain;charset=utf-8",
-    });
-
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement("a");
-
-    link.href = url;
-    link.download = "imprexive-enquiry-brief.txt";
-
-    document.body.appendChild(link);
-    link.click();
-    link.remove();
-
-    URL.revokeObjectURL(url);
-
-    setStatus("Your enquiry brief has been downloaded.");
-  };
+  // ==========================================
+  // INPUT STYLING
+  // ==========================================
 
   const inputClass =
     "mt-2 w-full rounded-md border border-slate-200 bg-white px-4 py-3 text-sm text-[#061A32] outline-none transition placeholder:text-slate-400 focus:border-[#8B31D3] focus:ring-2 focus:ring-[#8B31D3]/10";
@@ -78,11 +62,16 @@ ${formData.idea}
   const labelClass =
     "block font-dm text-sm font-medium text-[#061A32]";
 
+  // ==========================================
+  // ANIMATIONS
+  // ==========================================
+
   const fadeUp = {
     hidden: {
       opacity: 0,
       y: reduceMotion ? 0 : 24,
     },
+
     visible: {
       opacity: 1,
       y: 0,
@@ -95,6 +84,7 @@ ${formData.idea}
 
   const stagger = {
     hidden: {},
+
     visible: {
       transition: {
         staggerChildren: reduceMotion ? 0 : 0.12,
@@ -102,13 +92,18 @@ ${formData.idea}
     },
   };
 
+  // ==========================================
+  // UI
+  // ==========================================
+
   return (
     <div className="w-full bg-white text-[#061A32]">
       <section
         id="enquiry"
         className="mx-auto grid max-w-[1440px] grid-cols-1 gap-12 px-6 py-16 sm:px-10 sm:py-20 lg:grid-cols-2 lg:items-start lg:gap-20 lg:px-[8%] lg:py-24"
       >
-        {/* Left Content */}
+        {/* LEFT CONTENT */}
+
         <motion.div
           variants={stagger}
           initial="hidden"
@@ -180,9 +175,10 @@ ${formData.idea}
           </motion.p>
         </motion.div>
 
-        {/* Enquiry Form */}
+        {/* ENQUIRY FORM */}
+
         <motion.form
-          onSubmit={handleSubmit}
+          onSubmit={(e) => e.preventDefault()}
           initial={{
             opacity: 0,
             y: reduceMotion ? 0 : 30,
@@ -212,9 +208,15 @@ ${formData.idea}
             whileInView="visible"
             viewport={{ once: true, amount: 0.1 }}
           >
+            {/* NAME AND COMPANY */}
+
             <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
-              <motion.label variants={fadeUp} className={labelClass}>
+              <motion.label
+                variants={fadeUp}
+                className={labelClass}
+              >
                 Your name
+
                 <input
                   className={inputClass}
                   type="text"
@@ -227,8 +229,12 @@ ${formData.idea}
                 />
               </motion.label>
 
-              <motion.label variants={fadeUp} className={labelClass}>
+              <motion.label
+                variants={fadeUp}
+                className={labelClass}
+              >
                 Company
+
                 <input
                   className={inputClass}
                   type="text"
@@ -242,11 +248,14 @@ ${formData.idea}
               </motion.label>
             </div>
 
+            {/* EMAIL */}
+
             <motion.label
               variants={fadeUp}
               className={`${labelClass} mt-5`}
             >
               Work email
+
               <input
                 className={inputClass}
                 type="email"
@@ -259,9 +268,15 @@ ${formData.idea}
               />
             </motion.label>
 
+            {/* PROJECT TYPE AND TIMELINE */}
+
             <div className="mt-5 grid grid-cols-1 gap-5 sm:grid-cols-2">
-              <motion.label variants={fadeUp} className={labelClass}>
+              <motion.label
+                variants={fadeUp}
+                className={labelClass}
+              >
                 What are you planning?
+
                 <select
                   className={inputClass}
                   name="type"
@@ -281,8 +296,12 @@ ${formData.idea}
                 </select>
               </motion.label>
 
-              <motion.label variants={fadeUp} className={labelClass}>
+              <motion.label
+                variants={fadeUp}
+                className={labelClass}
+              >
                 Project timeline
+
                 <input
                   className={inputClass}
                   type="text"
@@ -294,11 +313,14 @@ ${formData.idea}
               </motion.label>
             </div>
 
+            {/* PROJECT DETAILS */}
+
             <motion.label
               variants={fadeUp}
               className={`${labelClass} mt-5`}
             >
               Tell us more
+
               <textarea
                 className={`${inputClass} min-h-32 resize-y`}
                 name="idea"
@@ -310,18 +332,26 @@ ${formData.idea}
               />
             </motion.label>
 
-            
-             <GradientButton className="mt-7" type="submit"
-             > Let’s Create Together</GradientButton>
+            {/* SUBMIT BUTTON */}
 
-              
+            <GradientButton
+              asButton
+              type="submit"
+              className="mt-7"
+              showArrow
+            >
+              Send Inquiry
+            </GradientButton>
+
+            {/* PRIVACY INFORMATION */}
 
             <motion.p
               variants={fadeUp}
               className="mt-5 font-dm text-xs leading-5 text-slate-500"
             >
-              Preview mode: creates a downloadable enquiry brief. Your
-              details are not sent to Imprexive.{" "}
+              Your information is submitted to our team.
+              We’ll get back to you soon.{" "}
+
               <Link
                 to="/privacy"
                 className="underline underline-offset-4 transition hover:text-[#8B31D3]"
@@ -329,20 +359,6 @@ ${formData.idea}
                 Privacy Policy
               </Link>
             </motion.p>
-
-            {status && (
-              <motion.p
-                initial={{ opacity: 0, y: reduceMotion ? 0 : 8 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{
-                  duration: reduceMotion ? 0 : 0.3,
-                }}
-                className="mt-4 font-dm text-sm text-green-700"
-                role="status"
-              >
-                {status}
-              </motion.p>
-            )}
           </motion.div>
         </motion.form>
       </section>
